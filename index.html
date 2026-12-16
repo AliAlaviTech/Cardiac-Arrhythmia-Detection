@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>تحلیل آریتمی قلبی</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <style>
+:root{--ink:#172038;--muted:#758095;--primary:#6552bd;--primary-dark:#4e3ba4;--violet-light:#ede9fa;--line:#e7e8ef;--background:#f5f6fa;--white:#fff;--night:#191936;--mint:#87e8c1;--shadow:0 12px 35px #25254c08;color:var(--ink);background:var(--background);font-family:Vazirmatn,Tahoma,'Segoe UI',sans-serif;font-synthesis:none;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}button,input,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}button,a{transition:background .16s,color .16s,box-shadow .16s}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #9777f1;outline-offset:4px}svg{display:block;width:22px;height:22px}[hidden]{display:none!important}section{scroll-margin-top:94px}
+.topbar{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topbar-inner{max-width:1390px;min-height:75px;margin:auto;padding:0 35px;display:flex;align-items:center;justify-content:space-between;gap:26px}.brand{display:flex;align-items:center;gap:11px;font-size:1.04rem;font-weight:800;white-space:nowrap;letter-spacing:-.4px}.brand-mark{display:grid;place-items:center;background:var(--primary);color:white;border-radius:12px;width:42px;height:42px;box-shadow:0 4px 11px #6552bd36}.brand-mark svg{width:31px;height:31px}.topbar nav{display:flex;align-self:stretch;align-items:stretch;gap:25px}.topbar nav a{position:relative;display:flex;align-items:center;font-size:.88rem;color:#6b7487;white-space:nowrap;padding:0 4px;font-weight:500}.topbar nav a.active,.topbar nav a:hover{color:var(--primary);font-weight:700}.topbar nav a.active::after{content:"";position:absolute;height:3px;background:var(--primary);border-radius:3px 3px 0 0;left:2px;right:2px;bottom:0}.connection{display:flex;align-items:center;gap:8px;color:#427b65;font-size:.77rem;white-space:nowrap}.connect-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#48b78b;box-shadow:0 0 0 4px #48b78b1c;flex-shrink:0}
+.shell{max-width:1390px;padding:31px 35px 20px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:6px 0 25px}.page-heading h1{font-size:clamp(1.7rem,2.65vw,2.35rem);font-weight:850;line-height:1.45;letter-spacing:-1px}.page-heading p,.section-heading p{color:var(--muted);font-size:.89rem;margin-top:3px;line-height:1.7}.heading-meta{display:flex;align-items:center;gap:6px;font-size:.86rem;color:#66718a;white-space:nowrap;padding-bottom:7px}.heading-meta span{font-weight:800;color:var(--ink);font-size:1.03rem}.heading-meta i{width:4px;height:4px;border-radius:50%;background:#bac0d0;margin:0 7px}.predict-grid{display:grid;grid-template-columns:1.24fr 1fr;gap:23px;align-items:stretch}.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px;min-width:0}.controls{padding:27px 31px}.card-head{display:flex;gap:13px;align-items:center;justify-content:space-between;min-width:0}.card-head>div:not(.section-icon){flex:1;min-width:0}.card-head h2{font-size:1.19rem;letter-spacing:-.4px}.card-head h3{font-size:1.04rem}.card-head p{font-size:.77rem;color:var(--muted);margin-top:4px;line-height:1.65}.section-icon{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:13px;background:var(--violet-light);color:var(--primary)}.section-icon svg{width:24px;height:24px}.text-btn{display:flex;gap:6px;align-items:center;justify-content:center;border:0;background:#f4f3fa;border-radius:8px;color:var(--primary);font-size:.75rem;font-weight:700;padding:8px 11px;white-space:nowrap}.text-btn svg{width:16px;height:16px}.text-btn:hover{background:#e8e4f8}.fields{display:grid;gap:0;margin-top:17px}.slider-field{padding:20px 0 15px;border-bottom:1px solid #ededf3}.slider-field:last-child{border-bottom:0}.slider-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.slider-top label{font-size:.93rem;font-weight:750}.value-pill{background:#f1eefb;color:#5541ad;min-width:90px;padding:5px 13px;border-radius:8px;font-size:1.05rem;font-weight:800;line-height:1.5;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}.slider{width:100%;margin:2px 0 0;appearance:none;-webkit-appearance:none;direction:ltr;background:transparent;height:22px;cursor:pointer;display:block}.slider::-webkit-slider-runnable-track{height:7px;border-radius:20px;background:linear-gradient(to right,var(--primary) 0%,var(--primary) var(--fill,50%),#e9e7f2 var(--fill,50%),#e9e7f2 100%)}.slider::-moz-range-track{height:7px;border-radius:20px;background:#e9e7f2}.slider::-moz-range-progress{height:7px;background:var(--primary);border-radius:20px}.slider::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;background:white;border:5px solid var(--primary);border-radius:50%;margin-top:-7px;box-shadow:0 2px 8px #45407840}.slider::-moz-range-thumb{width:13px;height:13px;background:white;border:5px solid var(--primary);border-radius:50%;box-shadow:0 2px 8px #45407840}.slider:active::-webkit-slider-thumb{box-shadow:0 0 0 6px #6552bd1c}.range-limits{display:flex;justify-content:space-between;direction:ltr;color:#8992a4;font-size:.72rem;margin-top:4px;font-variant-numeric:tabular-nums}.controls-foot{display:flex;align-items:center;gap:9px;color:#68758a;font-size:.77rem;background:#f7f8fb;border-radius:10px;padding:11px 15px;margin-top:12px}
+.result-panel{background:var(--night);color:white;border-radius:20px;box-shadow:0 12px 35px #1f1b3c18;overflow:hidden;padding:27px;position:relative;min-width:0;display:flex;flex-direction:column}.result-panel::before{content:"";position:absolute;width:420px;height:420px;background:radial-gradient(circle,#6552bd2f,transparent 70%);top:-160px;left:-140px;pointer-events:none}.result-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}.result-head h2{font-size:1.19rem;font-weight:750}.result-head p{color:#abaac5;font-size:.77rem;margin-top:4px}.threshold{border:1px solid #ffffff20;background:#ffffff09;color:#d9d8e8;font-size:.72rem;padding:7px 10px;border-radius:8px;white-space:nowrap}.result-center{display:flex;flex-direction:column;align-items:center;gap:13px;margin:17px 0 20px;position:relative}.gauge{width:184px;height:184px;position:relative;display:grid;place-items:center;flex-shrink:0}.gauge svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}.gauge-track,.gauge-arc{fill:none;stroke-width:11;stroke-linecap:round}.gauge-track{stroke:#ffffff17}.gauge-arc{stroke:var(--mint);transition:stroke-dasharray .22s ease,stroke .22s}.gauge-inner{display:flex;align-items:center;flex-direction:column;gap:2px;z-index:1}.gauge-inner span{font-size:2.55rem;font-weight:850;color:white;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-1px;direction:ltr}.gauge-inner small{color:#abaac5;font-size:.77rem}.classification{display:flex;align-items:center;gap:8px;justify-content:center;text-align:center;background:#ffffff0b;border:1px solid #ffffff1a;border-radius:10px;color:#dcdbee;font-weight:700;font-size:.87rem;min-height:39px;padding:8px 15px}.classification::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}.classification.negative{background:#75d6b11a;border-color:#75d6b137;color:#9beacb}.classification.positive{background:#f3be6a17;border-color:#f3be6a32;color:#ffd397}.ecg-monitor{background:#11132b;border:1px solid #ffffff13;border-radius:13px;overflow:hidden;position:relative;margin-top:auto}.ecg-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;color:#d7d6e8;font-size:.72rem;border-bottom:1px solid #ffffff0f}.ecg-indicator{display:flex;align-items:center;gap:6px;color:#78d5ba;font-size:.67rem}.ecg-indicator i{width:6px;height:6px;border-radius:50%;background:#78d5ba}#ecg{display:block;width:100%;height:104px}.result-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}.light-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:0;border-radius:9px;background:#f0edff;color:#4b3b91;font-size:.82rem;font-weight:800;white-space:nowrap}.light-btn svg{width:18px;height:18px}.light-btn:hover{background:#e3ddfb}.result-foot span{font-size:.68rem;color:#b1b0c9;line-height:1.6;text-align:left}
+.section{margin-top:33px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:12px}.section-heading h2{font-size:1.38rem;letter-spacing:-.45px}.outline-btn,.primary-btn{display:inline-flex;justify-content:center;align-items:center;padding:9px 16px;border:1px solid #dedde9;background:white;border-radius:10px;color:#5a5290;font-size:.8rem;font-weight:700;white-space:nowrap}.outline-btn:hover{background:#eeebf9}.primary-btn{background:var(--primary);border-color:var(--primary);color:white}.primary-btn:hover{background:var(--primary-dark)}.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;margin-bottom:17px}.metric-card{background:white;border:1px solid var(--line);padding:16px 17px;border-radius:13px;min-width:0;box-shadow:var(--shadow);position:relative;overflow:hidden}.metric-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#d6d1ee}.metric-card:first-child::before,.metric-card:last-child::before{background:var(--primary)}.metric-card small{display:block;color:var(--muted);font-size:.76rem;min-height:23px}.metric-card strong{display:block;font-size:clamp(1.1rem,2vw,1.56rem);font-weight:850;color:#343052;font-variant-numeric:tabular-nums;margin:5px 0 8px;direction:ltr;text-align:right}.mini-track{height:4px;background:#efedf5;border-radius:10px;overflow:hidden;direction:ltr}.mini-track i{height:100%;display:block;background:var(--primary);border-radius:10px}.analysis-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:17px}.chart-card,.matrix-card{padding:23px}.stat-chip{color:#6552bd;background:#f1eefb;padding:6px 10px;border-radius:7px;font-size:.77rem;white-space:nowrap;font-weight:700}#roc-canvas{display:block;width:100%;height:250px;direction:ltr;margin-top:10px}.matrix-axis{color:var(--muted);text-align:center;font-size:.75rem;margin-top:15px}.matrix{direction:ltr;display:grid;grid-template-columns:.75fr 1fr 1fr;gap:8px;margin:9px 0 14px}.matrix>div{display:flex;align-items:center;justify-content:center;flex-direction:column;direction:rtl;text-align:center;font-size:.78rem;color:#59637a;padding:8px;border-radius:8px;min-height:30px}.matrix .matrix-value{min-height:77px;background:#e6f7ee;color:#2e7959}.matrix .matrix-value.err{background:#fdf0e3;color:#b16b35}.matrix-value strong{font-size:1.46rem;font-weight:800}.matrix-value small{font-size:.68rem;font-weight:600}.matrix-caption{font-size:.73rem;color:var(--muted);text-align:center}.methodology{padding:0;margin-top:17px}.methodology summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:17px 22px;font-size:.88rem;font-weight:700}.methodology summary::-webkit-details-marker{display:none}.methodology[open] summary{border-bottom:1px solid var(--line)}.methodology[open] summary span{transform:rotate(180deg)}.details-body{padding:21px}.details-body h3{font-size:1rem;margin-bottom:4px}.details-body p{color:var(--muted);font-size:.77rem}.compare-row,.rank-row{display:grid;grid-template-columns:1fr 1.65fr 116px;align-items:center;gap:10px;font-size:.78rem;margin:10px 0}.bar-track{height:7px;background:#eeeaf6;border-radius:10px;overflow:hidden;direction:ltr}.bar-fill{display:block;height:100%;background:#b3a5e1;border-radius:10px}.bar-fill.selected{background:var(--primary)}.compare-score{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}.rank-heading{margin-top:21px}.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0 12px}.step{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:.75rem;line-height:1.65}.step strong{display:block;margin-bottom:5px}.fit-warning{line-height:1.7}.upload-zone{border:1.5px dashed #c5bcdc;background:#f9f8fd;border-radius:13px;padding:23px;display:flex;align-items:center;gap:15px}.upload-zone>div:nth-child(2){flex:1}.upload-icon{width:48px;height:48px;display:grid;place-items:center;background:#e9e3fa;border-radius:12px;color:var(--primary);flex-shrink:0}.upload-zone h3{font-size:.95rem}.upload-zone p{color:var(--muted);font-size:.78rem;margin-top:4px}.column-list{font-family:Consolas,monospace;font-size:.75rem;overflow-wrap:anywhere;text-align:left;color:#667085;margin:12px 0;line-height:1.6}.batch-status{font-size:.78rem;color:var(--muted);line-height:1.6}.batch-status.error{color:#a13846}.batch-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0}.batch-summary h3{font-size:.87rem}.table-wrap{overflow:auto;max-height:370px}table{width:100%;border-collapse:collapse;font-size:.78rem}th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{position:sticky;top:0;background:#f4f5f9;color:#657185}td{overflow-wrap:anywhere}footer{margin-top:28px;padding:14px 0;border-top:1px solid var(--line);color:#929aab;font-size:.72rem;text-align:center;line-height:1.7}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden;border:0}#load-warning{padding:10px;color:#a13846}
+@media(min-width:1450px){.shell{padding-top:40px}}
+@media(max-width:1000px){.shell{padding:24px}.topbar-inner{padding:0 24px}.predict-grid{gap:16px;grid-template-columns:1.1fr 1fr}.controls{padding:22px}.result-panel{padding:22px}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{position:relative}.topbar-inner{padding:12px 18px;flex-wrap:wrap;gap:10px;min-height:68px}.brand{font-size:.96rem}.brand-mark{width:37px;height:37px}.topbar nav{order:3;justify-content:space-between;width:100%;gap:8px;border-top:1px solid var(--line);padding-top:6px}.topbar nav a{padding:9px 3px;font-size:.78rem}.connection{font-size:.7rem}.shell{padding:19px 16px}.page-heading{align-items:flex-start;flex-direction:column;margin-bottom:18px}.page-heading p{font-size:.8rem}.heading-meta{font-size:.77rem;padding-bottom:0}.predict-grid,.analysis-grid{grid-template-columns:1fr;gap:13px}.card,.controls,.result-panel{border-radius:15px;padding:18px}.methodology{padding:0}.result-panel{min-height:430px}.section{margin-top:25px}.section-heading h2{font-size:1.18rem}.section-heading p{font-size:.79rem}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:13px}.metric-card strong{font-size:1.32rem}.upload-zone{padding:16px;flex-wrap:wrap}.upload-zone>button{width:100%}.compare-row,.rank-row{grid-template-columns:1fr 100px;gap:5px 8px}.compare-row .bar-track,.rank-row .bar-track{grid-row:2;grid-column:1/-1}.section-heading{align-items:center}.outline-btn{padding:9px 10px;font-size:.74rem}.batch-summary{flex-wrap:wrap}}
+@media(max-width:390px){.shell{padding-inline:11px}.section-icon{width:38px;height:38px}.card-head{gap:8px}.card-head h2{font-size:1.05rem}.card-head p{font-size:.69rem}.text-btn{padding:7px;font-size:.69rem}.topbar-inner{padding-inline:13px}.slider-field{padding:16px 0 12px}.result-foot{gap:8px}.result-foot span{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#prediction">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 21h7l5-12 5 22 5-10h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>تحلیل آریتمی قلبی</span>
+      </a>
+      <nav aria-label="بخش‌های سامانه">
+        <a href="#prediction" class="active">پیش‌بینی</a><a href="#evaluation">عملکرد مدل</a><a href="#batch">تحلیل گروهی</a>
+      </nav>
+      <div class="connection"><span class="connect-dot"></span> پردازش محلی</div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="prediction" class="overview">
+      <div class="page-heading">
+        <div><h1>پیش‌بینی آریتمی قلبی</h1><p>پارامترهای قلبی را تنظیم کنید و نتیجه مدل را به‌صورت لحظه‌ای ببینید.</p></div>
+        <div class="heading-meta"><span id="feature-count">۴</span> پارامتر <i></i><span id="ensemble-count">۵۱</span> برگ درخت</div>
+      </div>
+      <div id="load-warning" role="alert" hidden>مدل قابل بارگذاری نیست. نسخه اصلی فایل HTML را بررسی کنید.</div>
+      <div class="predict-grid">
+        <article class="card controls">
+          <div class="card-head"><div class="section-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M2 9h6M9 15h6M16 7h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><h2>تنظیم پارامترها</h2><p>بازه‌ها از داده‌های آموزش مدل استخراج شده‌اند.</p></div><button id="reset-values" class="text-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 6M3 4v7h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> بازنشانی</button></div>
+          <div id="fields" class="fields"></div>
+          <div class="controls-foot"><span class="connect-dot"></span><span>نتیجه با هر تغییر پارامتر به‌روز می‌شود.</span></div>
+        </article>
+        <article class="result-panel">
+          <div class="result-head"><div><h2>نتیجه پیش‌بینی</h2><p>امتیاز خروجی درخت تصمیم C5.0</p></div><span class="threshold" id="threshold-tag"></span></div>
+          <div class="result-center">
+            <div class="gauge" id="gauge"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="gauge-track" cx="90" cy="90" r="77"/><circle id="gauge-arc" class="gauge-arc" cx="90" cy="90" r="77" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 90 90)"/></svg><div class="gauge-inner"><span id="score">—</span><small>امتیاز آریتمی</small></div></div>
+            <div id="classification" class="classification" aria-live="polite">در حال بارگذاری مدل</div>
+          </div>
+          <div class="ecg-monitor"><div class="ecg-head"><span>نمایش شماتیک نوار قلب</span><span class="ecg-indicator"><i></i> نمایشی</span></div><canvas id="ecg" role="img" aria-label="نوار قلب شماتیک متحرک، مستقل از نتیجه مدل"></canvas></div>
+          <div class="result-foot"><button type="button" class="light-btn" id="single-download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> دریافت نتیجه</button><span id="result-details"></span></div>
+        </article>
+      </div>
+    </section>
+    <section id="evaluation" class="section">
+      <div class="section-heading"><div><h2>عملکرد مدل</h2><p id="evaluation-desc"></p></div><button class="outline-btn" id="metrics-download" type="button">دریافت گزارش</button></div>
+      <div id="metrics" class="metric-grid"></div>
+      <div class="analysis-grid">
+        <article class="card chart-card"><div class="card-head"><div><h3>منحنی ROC</h3><p>تفکیک کلاس‌ها در آستانه‌های مختلف</p></div><span class="stat-chip" id="auc-tag"></span></div><canvas id="roc-canvas" role="img" aria-label="منحنی ROC داده آزمون"></canvas></article>
+        <article class="card matrix-card"><div class="card-head"><div><h3>ماتریس درهم‌ریختگی</h3><p>نتیجه واقعی در برابر پیش‌بینی مدل</p></div></div><div class="matrix-axis">کلاس پیش‌بینی‌شده</div><div class="matrix" id="matrix"></div><p class="matrix-caption">سطرها: برچسب واقعی · ستون‌ها: برچسب پیش‌بینی‌شده</p></article>
+      </div>
+      <details class="card methodology"><summary>جزئیات انتخاب ویژگی و آموزش مدل <span aria-hidden="true">⌄</span></summary><div class="details-body"><h3>اهمیت ویژگی‌ها در خروجی SPSS</h3><div id="ranking"></div><div id="workflow" class="workflow"></div><p id="fit-warning" class="fit-warning"></p></div></details>
+    </section>
+    <section id="batch" class="section">
+      <div class="section-heading"><div><h2>تحلیل گروهی</h2><p>پیش‌بینی چند ردیف داده با فایل CSV</p></div><button class="outline-btn" id="sample-download" type="button">دانلود فایل نمونه</button></div>
+      <article class="card batch-card">
+        <div class="upload-zone">
+          <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M3 17v4h18v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>فایل داده خود را انتخاب کنید</h3><p>سطر اول باید شامل نام ستون‌های مدل باشد.</p></div>
+          <button type="button" id="browse-btn" class="primary-btn">انتخاب فایل</button><input id="csv-file" type="file" accept=".csv,text/csv" class="sr-only" aria-label="انتخاب فایل CSV">
+        </div>
+        <p id="required-columns" class="column-list" dir="ltr"></p><p id="batch-status" role="status" class="batch-status"></p>
+        <div id="batch-output" hidden><div class="batch-summary"><h3 id="batch-count"></h3><button class="primary-btn" id="batch-download">دریافت نتایج</button></div><div class="table-wrap"><table><thead><tr><th>ردیف</th><th>امتیاز</th><th>کلاس پیش‌بینی‌شده</th><th>توضیحات</th></tr></thead><tbody id="batch-rows"></tbody></table></div><p id="batch-limit" class="batch-status"></p></div>
+      </article>
+    </section>
+    <footer><span>این سامانه جایگزین تشخیص پزشکی نیست؛ مدل اعتبارسنجی بالینی نشده است.</span></footer>
+  </main>
+<script id="c5-model" type="application/json">{"algorithm":"C5.0","source":"IBM SPSS Modeler 18 PMML 4.2","features":["qt_interval","p_wave_amplitude","t_wave_inversion","lf_hf_ratio"],"target":"arrhythmia","tree":{"id":0,"score":0,"positive":0.4000508001016002,"confidence":0.5999491998983998,"children":[{"id":1,"score":1,"positive":0.6347826086956522,"confidence":0.6347826086956522,"predicate":["t_wave_inversion","lessOrEqual",0.44208],"children":[{"id":2,"score":0,"positive":0.49166666666666664,"confidence":0.5083333333333333,"predicate":["qt_interval","lessOrEqual",424.146],"children":[{"id":3,"score":0,"positive":0.30716723549488056,"confidence":0.6928327645051194,"predicate":["lf_hf_ratio","lessOrEqual",1.98399],"children":[{"id":4,"score":1,"positive":0.5921052631578947,"confidence":0.5921052631578947,"predicate":["p_wave_amplitude","lessOrEqual",0.143282],"children":[{"id":5,"score":1,"positive":0.5294117647058824,"confidence":0.5294117647058824,"predicate":["t_wave_inversion","lessOrEqual",0.336789],"children":[{"id":6,"score":0,"positive":0.0,"confidence":1.0,"predicate":["p_wave_amplitude","lessOrEqual",0.109834]},{"id":7,"score":1,"positive":0.6923076923076923,"confidence":0.6923076923076923,"predicate":["p_wave_amplitude","greaterThan",0.109834]}]},{"id":8,"score":1,"positive":0.6101694915254238,"confidence":0.6101694915254238,"predicate":["t_wave_inversion","greaterThan",0.336789],"children":[{"id":9,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","lessOrEqual",408.832]},{"id":10,"score":0,"positive":0.46511627906976744,"confidence":0.5348837209302325,"predicate":["qt_interval","greaterThan",408.832]}]}]},{"id":11,"score":0,"positive":0.2073732718894009,"confidence":0.7926267281105991,"predicate":["p_wave_amplitude","greaterThan",0.143282],"children":[{"id":12,"score":0,"positive":0.16,"confidence":0.84,"predicate":["p_wave_amplitude","lessOrEqual",0.217315]},{"id":13,"score":1,"positive":0.7647058823529411,"confidence":0.7647058823529411,"predicate":["p_wave_amplitude","greaterThan",0.217315]}]}]},{"id":14,"score":1,"positive":0.7807486631016043,"confidence":0.7807486631016043,"predicate":["lf_hf_ratio","greaterThan",1.98399]}]},{"id":15,"score":1,"positive":0.7909090909090909,"confidence":0.7909090909090909,"predicate":["qt_interval","greaterThan",424.146]}]},{"id":16,"score":0,"positive":0.3284719920450779,"confidence":0.6715280079549221,"predicate":["t_wave_inversion","greaterThan",0.44208],"children":[{"id":17,"score":0,"positive":0.12916111850865514,"confidence":0.8708388814913449,"predicate":["qt_interval","lessOrEqual",409.605],"children":[{"id":18,"score":0,"positive":0.084070796460177,"confidence":0.915929203539823,"predicate":["lf_hf_ratio","lessOrEqual",2.04581],"children":[{"id":19,"score":0,"positive":0.2085889570552147,"confidence":0.7914110429447853,"predicate":["p_wave_amplitude","lessOrEqual",0.117875],"children":[{"id":20,"score":0,"positive":0.43636363636363634,"confidence":0.5636363636363636,"predicate":["t_wave_inversion","lessOrEqual",0.593523],"children":[{"id":21,"score":1,"positive":1.0,"confidence":1.0,"predicate":["t_wave_inversion","lessOrEqual",0.479997]},{"id":22,"score":0,"positive":0.3673469387755102,"confidence":0.6326530612244898,"predicate":["t_wave_inversion","greaterThan",0.479997],"children":[{"id":23,"score":0,"positive":0.2,"confidence":0.8,"predicate":["lf_hf_ratio","lessOrEqual",1.61364]},{"id":24,"score":1,"positive":0.631578947368421,"confidence":0.631578947368421,"predicate":["lf_hf_ratio","greaterThan",1.61364],"children":[{"id":25,"score":1,"positive":0.8,"confidence":0.8,"predicate":["qt_interval","lessOrEqual",407.627],"children":[{"id":26,"score":1,"positive":1.0,"confidence":1.0,"predicate":["p_wave_amplitude","lessOrEqual",0.112218]},{"id":27,"score":0,"positive":0.25,"confidence":0.75,"predicate":["p_wave_amplitude","greaterThan",0.112218]}]},{"id":28,"score":0,"positive":0.0,"confidence":1.0,"predicate":["qt_interval","greaterThan",407.627]}]}]}]},{"id":29,"score":0,"positive":0.09259259259259259,"confidence":0.9074074074074074,"predicate":["t_wave_inversion","greaterThan",0.593523]}]},{"id":30,"score":0,"positive":0.04466019417475728,"confidence":0.9553398058252427,"predicate":["p_wave_amplitude","greaterThan",0.117875]}]},{"id":31,"score":1,"positive":0.547945205479452,"confidence":0.547945205479452,"predicate":["lf_hf_ratio","greaterThan",2.04581],"children":[{"id":32,"score":0,"positive":0.43636363636363634,"confidence":0.5636363636363636,"predicate":["lf_hf_ratio","lessOrEqual",2.41393],"children":[{"id":33,"score":1,"positive":1.0,"confidence":1.0,"predicate":["t_wave_inversion","lessOrEqual",0.516474]},{"id":34,"score":0,"positive":0.39215686274509803,"confidence":0.6078431372549019,"predicate":["t_wave_inversion","greaterThan",0.516474],"children":[{"id":35,"score":1,"positive":1.0,"confidence":1.0,"predicate":["p_wave_amplitude","lessOrEqual",0.115698]},{"id":36,"score":0,"positive":0.3404255319148936,"confidence":0.6595744680851063,"predicate":["p_wave_amplitude","greaterThan",0.115698]}]}]},{"id":37,"score":1,"positive":0.8888888888888888,"confidence":0.8888888888888888,"predicate":["lf_hf_ratio","greaterThan",2.41393],"children":[{"id":38,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","lessOrEqual",406.992]},{"id":39,"score":0,"positive":0.0,"confidence":1.0,"predicate":["qt_interval","greaterThan",406.992]}]}]}]},{"id":40,"score":0,"positive":0.39452780229479256,"confidence":0.6054721977052074,"predicate":["qt_interval","greaterThan",409.605],"children":[{"id":41,"score":0,"positive":0.35511221945137156,"confidence":0.6448877805486284,"predicate":["qt_interval","lessOrEqual",443.926],"children":[{"id":42,"score":0,"positive":0.31081888822474596,"confidence":0.689181111775254,"predicate":["lf_hf_ratio","lessOrEqual",2.18894],"children":[{"id":43,"score":0,"positive":0.42137718396711205,"confidence":0.578622816032888,"predicate":["p_wave_amplitude","lessOrEqual",0.172424],"children":[{"id":44,"score":0,"positive":0.3436055469953775,"confidence":0.6563944530046225,"predicate":["qt_interval","lessOrEqual",429.457],"children":[{"id":45,"score":0,"positive":0.27798507462686567,"confidence":0.7220149253731343,"predicate":["t_wave_inversion","lessOrEqual",0.62517],"children":[{"id":46,"score":0,"positive":0.435,"confidence":0.565,"predicate":["p_wave_amplitude","lessOrEqual",0.130466],"children":[{"id":47,"score":1,"positive":0.5517241379310345,"confidence":0.5517241379310345,"predicate":["lf_hf_ratio","lessOrEqual",1.81745],"children":[{"id":48,"score":0,"positive":0.07692307692307693,"confidence":0.9230769230769231,"predicate":["lf_hf_ratio","lessOrEqual",1.24531]},{"id":49,"score":1,"positive":0.5984848484848485,"confidence":0.5984848484848485,"predicate":["lf_hf_ratio","greaterThan",1.24531]}]},{"id":50,"score":0,"positive":0.12727272727272726,"confidence":0.8727272727272727,"predicate":["lf_hf_ratio","greaterThan",1.81745]}]},{"id":51,"score":0,"positive":0.18452380952380953,"confidence":0.8154761904761905,"predicate":["p_wave_amplitude","greaterThan",0.130466]}]},{"id":52,"score":1,"positive":0.6548672566371682,"confidence":0.6548672566371682,"predicate":["t_wave_inversion","greaterThan",0.62517]}]},{"id":53,"score":1,"positive":0.5771604938271605,"confidence":0.5771604938271605,"predicate":["qt_interval","greaterThan",429.457],"children":[{"id":54,"score":1,"positive":0.7916666666666666,"confidence":0.7916666666666666,"predicate":["p_wave_amplitude","lessOrEqual",0.136651],"children":[{"id":55,"score":1,"positive":0.8433734939759037,"confidence":0.8433734939759037,"predicate":["lf_hf_ratio","lessOrEqual",1.96059]},{"id":56,"score":0,"positive":0.46153846153846156,"confidence":0.5384615384615384,"predicate":["lf_hf_ratio","greaterThan",1.96059],"children":[{"id":57,"score":0,"positive":0.125,"confidence":0.875,"predicate":["qt_interval","lessOrEqual",435.726]},{"id":58,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","greaterThan",435.726]}]}]},{"id":59,"score":0,"positive":0.4868421052631579,"confidence":0.5131578947368421,"predicate":["p_wave_amplitude","greaterThan",0.136651],"children":[{"id":60,"score":1,"positive":0.6071428571428571,"confidence":0.6071428571428571,"predicate":["t_wave_inversion","lessOrEqual",0.595057],"children":[{"id":61,"score":1,"positive":0.6736842105263158,"confidence":0.6736842105263158,"predicate":["lf_hf_ratio","lessOrEqual",2.05731]},{"id":62,"score":0,"positive":0.23529411764705882,"confidence":0.7647058823529411,"predicate":["lf_hf_ratio","greaterThan",2.05731],"children":[{"id":63,"score":1,"positive":0.6666666666666666,"confidence":0.6666666666666666,"predicate":["t_wave_inversion","lessOrEqual",0.508206]},{"id":64,"score":0,"positive":0.0,"confidence":1.0,"predicate":["t_wave_inversion","greaterThan",0.508206]}]}]},{"id":65,"score":0,"positive":0.3706896551724138,"confidence":0.6293103448275862,"predicate":["t_wave_inversion","greaterThan",0.595057],"children":[{"id":66,"score":0,"positive":0.2318840579710145,"confidence":0.7681159420289855,"predicate":["lf_hf_ratio","lessOrEqual",1.82331],"children":[{"id":67,"score":0,"positive":0.16666666666666666,"confidence":0.8333333333333334,"predicate":["qt_interval","lessOrEqual",442.417]},{"id":68,"score":1,"positive":0.6666666666666666,"confidence":0.6666666666666666,"predicate":["qt_interval","greaterThan",442.417],"children":[{"id":69,"score":1,"positive":0.8571428571428571,"confidence":0.8571428571428571,"predicate":["t_wave_inversion","lessOrEqual",0.790995]},{"id":70,"score":0,"positive":0.0,"confidence":1.0,"predicate":["t_wave_inversion","greaterThan",0.790995]}]}]},{"id":71,"score":1,"positive":0.574468085106383,"confidence":0.574468085106383,"predicate":["lf_hf_ratio","greaterThan",1.82331],"children":[{"id":72,"score":0,"positive":0.29411764705882354,"confidence":0.7058823529411765,"predicate":["t_wave_inversion","lessOrEqual",0.641115],"children":[{"id":73,"score":0,"positive":0.14285714285714285,"confidence":0.8571428571428571,"predicate":["qt_interval","lessOrEqual",442.631]},{"id":74,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","greaterThan",442.631]}]},{"id":75,"score":1,"positive":0.7333333333333333,"confidence":0.7333333333333333,"predicate":["t_wave_inversion","greaterThan",0.641115]}]}]}]}]}]},{"id":76,"score":0,"positive":0.15714285714285714,"confidence":0.8428571428571429,"predicate":["p_wave_amplitude","greaterThan",0.172424],"children":[{"id":77,"score":0,"positive":0.26576576576576577,"confidence":0.7342342342342343,"predicate":["t_wave_inversion","lessOrEqual",0.544374],"children":[{"id":78,"score":0,"positive":0.12138728323699421,"confidence":0.8786127167630058,"predicate":["qt_interval","lessOrEqual",431.234]},{"id":79,"score":1,"positive":0.7755102040816326,"confidence":0.7755102040816326,"predicate":["qt_interval","greaterThan",431.234]}]},{"id":80,"score":0,"positive":0.10669456066945607,"confidence":0.893305439330544,"predicate":["t_wave_inversion","greaterThan",0.544374]}]}]},{"id":81,"score":1,"positive":0.5783132530120482,"confidence":0.5783132530120482,"predicate":["lf_hf_ratio","greaterThan",2.18894],"children":[{"id":82,"score":1,"positive":0.64,"confidence":0.64,"predicate":["p_wave_amplitude","lessOrEqual",0.208074]},{"id":83,"score":0,"positive":0.2807017543859649,"confidence":0.7192982456140351,"predicate":["p_wave_amplitude","greaterThan",0.208074],"children":[{"id":84,"score":1,"positive":0.5454545454545454,"confidence":0.5454545454545454,"predicate":["t_wave_inversion","lessOrEqual",0.517366],"children":[{"id":85,"score":0,"positive":0.4117647058823529,"confidence":0.5882352941176471,"predicate":["qt_interval","lessOrEqual",430.547],"children":[{"id":86,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","lessOrEqual",416.154]},{"id":87,"score":0,"positive":0.2857142857142857,"confidence":0.7142857142857143,"predicate":["qt_interval","greaterThan",416.154],"children":[{"id":88,"score":0,"positive":0.16666666666666666,"confidence":0.8333333333333334,"predicate":["t_wave_inversion","lessOrEqual",0.51524]},{"id":89,"score":1,"positive":1.0,"confidence":1.0,"predicate":["t_wave_inversion","greaterThan",0.51524]}]}]},{"id":90,"score":1,"positive":1.0,"confidence":1.0,"predicate":["qt_interval","greaterThan",430.547]}]},{"id":91,"score":0,"positive":0.11428571428571428,"confidence":0.8857142857142857,"predicate":["t_wave_inversion","greaterThan",0.517366]}]}]}]},{"id":92,"score":1,"positive":0.6973180076628352,"confidence":0.6973180076628352,"predicate":["qt_interval","greaterThan",443.926],"children":[{"id":93,"score":1,"positive":0.9408284023668639,"confidence":0.9408284023668639,"predicate":["t_wave_inversion","lessOrEqual",0.68535]},{"id":94,"score":0,"positive":0.25,"confidence":0.75,"predicate":["t_wave_inversion","greaterThan",0.68535],"children":[{"id":95,"score":0,"positive":0.5,"confidence":0.5,"predicate":["t_wave_inversion","lessOrEqual",0.785956],"children":[{"id":96,"score":1,"positive":0.7727272727272727,"confidence":0.7727272727272727,"predicate":["p_wave_amplitude","lessOrEqual",0.18863]},{"id":97,"score":0,"positive":0.16666666666666666,"confidence":0.8333333333333334,"predicate":["p_wave_amplitude","greaterThan",0.18863],"children":[{"id":98,"score":0,"positive":0.0625,"confidence":0.9375,"predicate":["lf_hf_ratio","lessOrEqual",2.27156]},{"id":99,"score":1,"positive":1.0,"confidence":1.0,"predicate":["lf_hf_ratio","greaterThan",2.27156]}]}]},{"id":100,"score":0,"positive":0.057692307692307696,"confidence":0.9423076923076923,"predicate":["t_wave_inversion","greaterThan",0.785956]}]}]}]}]}]},"training_ranges":{"qt_interval":{"min":350.0,"max":479.999999991117},"p_wave_amplitude":{"min":0.05,"max":0.299999999981237},"t_wave_inversion":{"min":0.0,"max":0.999999999937269},"lf_hf_ratio":{"min":0.5,"max":2.99999999983487}},"slider_defaults":[423.737618056455,0.16231440618008,0.546527556652243,1.83021528293639],"report":{"dataset":{"raw_rows":5000,"raw_columns":22,"missing_values":0,"train_rows":3937,"test_rows":1063,"train_fraction":0.7874,"test_fraction":0.2126,"train_classes":{"0":2362,"1":1575},"test_classes":{"0":630,"1":433}},"training":{"algorithm":"C5.0","software":"IBM SPSS Modeler 18","nodes":101,"leaves":51,"target":"arrhythmia","active_features":["qt_interval","p_wave_amplitude","t_wave_inversion","lf_hf_ratio"],"feature_importance":{"t_wave_inversion":0.39559,"qt_interval":0.409448,"lf_hf_ratio":0.0908841,"p_wave_amplitude":0.104078},"training_accuracy":0.824485648971298,"cross_validation_metrics_available":false,"stratification_verified":false},"test_metrics":{"accuracy":0.7808090310442145,"precision":0.7192982456140351,"recall":0.7575057736720554,"specificity":0.7968253968253968,"f1":0.7379077615298087,"roc_auc":0.8277851094248324,"confusion_matrix":[[502,128],[105,328]]},"roc":{"fpr":[0.0,0.006349206349206349,0.011111111111111112,0.025396825396825397,0.050793650793650794,0.07777777777777778,0.0873015873015873,0.09365079365079365,0.09682539682539683,0.10317460317460317,0.10793650793650794,0.1253968253968254,0.12698412698412698,0.15714285714285714,0.17936507936507937,0.20317460317460317,0.2126984126984127,0.23015873015873015,0.23333333333333334,0.24444444444444444,0.3825396825396825,0.4031746031746032,0.4444444444444444,0.44761904761904764,0.4634920634920635,0.4714285714285714,0.5285714285714286,0.5380952380952381,0.7095238095238096,0.7555555555555555,0.7571428571428571,0.7619047619047619,0.780952380952381,0.9952380952380953,1.0],"tpr":[0.0,0.02771362586605081,0.14318706697459585,0.19168591224018475,0.4064665127020785,0.48036951501154734,0.49191685912240185,0.5057736720554272,0.5127020785219399,0.5334872979214781,0.535796766743649,0.5612009237875288,0.5635103926096998,0.6096997690531177,0.7090069284064665,0.7575057736720554,0.7713625866050808,0.7806004618937644,0.7829099307159353,0.789838337182448,0.8521939953810623,0.8660508083140878,0.8729792147806005,0.8775981524249422,0.8914549653579676,0.8937644341801386,0.9191685912240185,0.9260969976905312,0.9561200923787528,0.9699769053117783,0.9722863741339491,0.9745958429561201,0.9792147806004619,0.9907621247113164,1.0],"thresholds":[null,1.0,0.940828,0.843373,0.790909,0.780749,0.77551,0.772727,0.764706,0.733333,0.692308,0.673684,0.666667,0.654867,0.64,0.598485,0.465116,0.340426,0.25,0.19999999999999996,0.18452400000000002,0.166667,0.16000000000000003,0.142857,0.12727299999999997,0.125,0.12138700000000002,0.114286,0.10669499999999998,0.09259300000000004,0.07692299999999996,0.0625,0.057691999999999966,0.04466000000000003,0.0],"score_source":"SPSS exported confidence of predicted class; converted to positive-class score"},"verification":{"method":"Node.js executed exact embedded browser inference; matched by patient_id, which is not an input feature","confidence_tolerance":5.1e-07,"full_precision":{"rows":5000,"matched_labels":5000,"label_mismatches":0,"confidence_mismatches":0,"max_abs_confidence_error":4.939759036259872e-07},"full_precision_test":{"rows":1063,"matched_labels":1063,"label_mismatches":0,"confidence_mismatches":0,"max_abs_confidence_error":4.939759036259872e-07},"rounded_export":{"rows":5000,"matched_labels":4997,"label_mismatches":3,"confidence_mismatches":5,"max_abs_confidence_error":0.33333333333333337},"rounded_export_test":{"rows":1063,"matched_labels":1063,"label_mismatches":0,"confidence_mismatches":0,"max_abs_confidence_error":4.939759036259872e-07},"synthetic_batch_rows":6,"missing_rejected":true,"dashboard_script_syntax":"pass"}},"example_csv":"qt_interval,p_wave_amplitude,t_wave_inversion,lf_hf_ratio\n376.0,0.125,0.2,1.5\n415.0,0.15,0.6,2.25\n441.0,0.2,0.8,1.0\n402.0,0.25,0.4,1.75\n467.0,0.1,0.1,2.5\n389.0,0.225,0.5,1.25\n"}</script>
+<script id="c5-inference">
+/* Original PMML C5.0 tree evaluator for complete numeric records; no dependencies. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module==="object" && module.exports) module.exports=api;
+  else root.ArrhythmiaInference=api;
+})(typeof globalThis!=="undefined"?globalThis:this,function(){
+  "use strict";
+  function numberOrMissing(value){
+    if(value===null || value===undefined) return null;
+    if(typeof value==="number"){if(Number.isFinite(value)) return value; throw Error("non-finite value");}
+    if(typeof value!=="string") throw Error("expected a number");
+    const s=value.trim().replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).replace(/٫/g,".");
+    if(s==="" || /^(na|nan|null|n\/a)$/i.test(s)) return null;
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s) || !Number.isFinite(Number(s))) throw Error("invalid number");
+    return Number(s);
+  }
+  function predict(model,record){
+    const outside=[],input={};
+    for(const f of model.features){
+      let v;try{v=numberOrMissing(record[f]);}catch(e){throw Error(f+": "+e.message);}
+      if(v===null) throw Error(f+": missing value");
+      if(v<model.training_ranges[f].min || v>model.training_ranges[f].max) outside.push(f);
+      input[f]=v;
+    }
+    let node=model.tree;
+    while(node.children){
+      const matches=node.children.filter(c=>{
+        const [field,op,value]=c.predicate;
+        if(op==="lessOrEqual") return input[field]<=value;
+        if(op==="greaterThan") return input[field]>value;
+        throw Error("unsupported predicate");
+      });
+      if(matches.length!==1)throw Error("tree routing error");
+      node=matches[0];
+    }
+    return {probability:node.positive,confidence:node.confidence,prediction:node.score,leaf:node.id,missing:[],outside};
+  }
+  function parseCSV(text){
+    text=text.replace(/^\uFEFF/,""); const rows=[];let row=[],field="",quoted=false,closed=false;
+    const finishField=()=>{row.push(field);field="";closed=false;};
+    const finishRow=()=>{finishField();if(row.some(v=>v.trim()!=="")||row.length>1)rows.push(row);row=[];};
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+      if(c===',' ){finishField();continue;}
+      if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;finishRow();continue;}
+      if(closed){if(c===' '||c==='\t')continue;throw Error("unexpected character after quoted field");}
+      if(c==='"'){if(field.length)throw Error("quote inside unquoted field");quoted=true;continue;}
+      field+=c;
+    }
+    if(quoted)throw Error("unclosed quoted field");
+    if(field.length||row.length||closed)finishRow();
+    return rows;
+  }
+  function batch(model,text){
+    const rows=parseCSV(text);
+    if(rows.length<2)throw Error("CSV requires a header and at least one data row");
+    const header=rows.shift().map(x=>x.trim().toLowerCase());
+    if(new Set(header).size!==header.length)throw Error("duplicate column names");
+    const idx=model.features.map(f=>header.indexOf(f));
+    if(idx.includes(-1))throw Error("missing columns: "+model.features.filter((f,i)=>idx[i]===-1).join(", "));
+    return rows.map((row,i)=>{
+      try{
+        if(row.length!==header.length)throw Error("wrong number of columns");
+        const record=Object.fromEntries(model.features.map((f,j)=>[f,row[idx[j]]]));
+        return {row:i+1,...predict(model,record),error:""};
+      }catch(e){return {row:i+1,probability:null,prediction:null,missing:[],outside:[],error:e.message};}
+    });
+  }
+  function csvResults(results){
+    const quote=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
+    return ["row,positive_class_score,confidence,prediction,tree_leaf,out_of_training_range,error",...results.map(r=>[r.row,r.probability,r.confidence,r.prediction,r.leaf,r.outside.join("; "),r.error].map(quote).join(","))].join("\r\n");
+  }
+  return {predict,parseCSV,batch,csvResults,numberOrMissing};
+});
+</script>
+<script id="c5-dashboard">
+window.ARRHYTHMIA_MODEL=JSON.parse(document.getElementById("c5-model").textContent);
+"use strict";
+// Slider settings are determined by the exported training range, not clinical thresholds.
+const SliderSettings=(()=>{
+  function spec(model,feature,index){
+    const range=model.training_ranges[feature],span=range.max-range.min;
+    const digits=feature==="qt_interval"?1:span>=100?1:span>=10?2:span>=.01?3:6;
+    const factor=10**digits;
+    let min=Math.ceil(range.min*factor-1e-10)/factor,max=Math.floor(range.max*factor+1e-10)/factor;
+    if(min>=max){min=range.min;max=range.max;}
+    const step=min===max?"any":1/factor;
+    const median=model.slider_defaults[index];
+    const value=Math.min(max,Math.max(min,Number((Math.round(median*factor)/factor).toFixed(digits))));
+    return {min,max,step,digits,value};
+  }
+  return {spec};
+})();
+if(typeof module==="object"&&module.exports) module.exports=SliderSettings;
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{
+  const model=window.ARRHYTHMIA_MODEL, AI=window.ArrhythmiaInference;
+  const $=id=>document.getElementById(id);
+  if(!model || !AI){$("load-warning").hidden=false;return;}
+  const report=model.report, ds=report.dataset, tr=report.training, metrics=report.test_metrics;
+  let last=null,batchResults=null,batchGeneration=0;
+  const labels={qt_interval:"فاصله QT",p_wave_amplitude:"دامنه موج P",t_wave_inversion:"وارونگی موج T",lf_hf_ratio:"نسبت LF/HF",heart_rate:"ضربان قلب",pr_interval:"فاصله PR",qrs_duration:"مدت QRS",rr_variability:"تغییرپذیری RR",st_elevation:"ارتفاع ST",sdnn:"شاخص SDNN",patient_age:"سن بیمار",bmi:"شاخص توده بدنی",cholesterol:"کلسترول",blood_pressure_sys:"فشار سیستولیک",blood_pressure_dia:"فشار دیاستولیک",smoking_years:"سال‌های مصرف دخانیات",fasting_glucose:"قند خون ناشتا",hemoglobin:"هموگلوبین",creatinine:"کراتینین",alt_enzyme:"آنزیم ALT"};
+  const metricNames={accuracy:"دقت",precision:"دقت مثبت",recall:"حساسیت",specificity:"ویژگی",f1:"امتیاز F1",roc_auc:"سطح زیر ROC"};
+  const number=(x,d=0)=>Number(x).toLocaleString("fa-IR",{maximumFractionDigits:d,minimumFractionDigits:d});
+  const percent=x=>number(x*100,1)+"٪";
+  const label=f=>labels[f]||f;
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+  const sliderItems=[];
+  function buildFields(){
+    $("feature-count").textContent=number(model.features.length);
+    $("ensemble-count").textContent=number(tr.leaves);
+    $("threshold-tag").textContent="C5.0 · SPSS 18";
+    model.features.forEach((f,i)=>{
+      const s=SliderSettings.spec(model,f,i), box=el("div","slider-field"), top=el("div","slider-top");
+      const l=el("label","",label(f)),input=el("input","slider"),out=el("output","value-pill"),range=el("div","range-limits");
+      l.htmlFor=input.id="feature-"+f;input.type="range";input.name=f;input.min=String(s.min);input.max=String(s.max);input.step=String(s.step);input.value=String(s.value);
+      out.setAttribute("for",input.id);out.id="value-"+f;
+      input.setAttribute("aria-describedby","limits-"+f);
+      range.id="limits-"+f;range.append(el("span","",number(s.min,s.digits)),el("span","",number(s.max,s.digits)));
+      top.append(l,out);box.append(top,input,range);$("fields").append(box);
+      const item={input,out,feature:f,spec:s};
+      sliderItems.push(item);
+      input.addEventListener("input",()=>{updateSlider(item);runPrediction();});
+      updateSlider(item);
+    });
+  }
+  function updateSlider({input,out,spec}){
+    const value=Number(input.value);
+    out.value=number(value,spec.digits);
+    input.setAttribute("aria-valuetext",number(value,spec.digits));
+    input.style.setProperty("--fill",(spec.max>spec.min?(value-spec.min)/(spec.max-spec.min)*100:0)+"%");
+  }
+  function runPrediction(){
+    try{
+      const record=Object.fromEntries(sliderItems.map(s=>[s.feature,Number(s.input.value)]));
+      last=AI.predict(model,record);
+      $("score").textContent=percent(last.probability);
+      const arc=$("gauge-arc");
+      arc.setAttribute("stroke-dasharray",last.probability*100+" 100");
+      arc.style.stroke=last.prediction?"#f5c27c":"#87e8c1";
+      const cls=$("classification");
+      cls.className="classification "+(last.prediction?"positive":"negative");
+      cls.textContent=last.prediction?"کلاس ۱ · پیش‌بینی آریتمی":"کلاس ۰ · پیش‌بینی بدون آریتمی";
+      $("result-details").textContent="اطمینان مدل: "+percent(last.confidence)+" · برگ "+number(last.leaf);
+      $("single-download").disabled=false;
+    }catch(error){
+      last=null;
+      $("score").textContent="—";
+      $("classification").className="classification";
+      $("classification").textContent="خطا در محاسبه نتیجه";
+      $("single-download").disabled=true;
+    }
+  }
+  $("reset-values").addEventListener("click",()=>{
+    sliderItems.forEach(item=>{item.input.value=String(item.spec.value);updateSlider(item);});runPrediction();
+  });
+  function buildEvaluation(){
+    $("evaluation-desc").textContent="ارزیابی روی "+number(ds.test_rows)+" نمونه آزمون · مدل C5.0";
+    Object.entries(metricNames).forEach(([key,name])=>{
+      const card=el("div","metric-card"),v=metrics[key],track=el("div","mini-track"),fill=el("i");
+      fill.style.width=v*100+"%";track.append(fill);
+      card.append(el("small","",name),el("strong","",key==="roc_auc"?number(v,3):percent(v)),track);$("metrics").append(card);
+    });
+    $("auc-tag").textContent="AUC "+number(metrics.roc_auc,4);
+    ["","پیش‌بینی ۰","پیش‌بینی ۱"].forEach(t=>$("matrix").append(el("div","",t)));
+    const matrixNames=[["منفی درست","مثبت کاذب"],["منفی کاذب","مثبت درست"]];
+    metrics.confusion_matrix.forEach((row,i)=>{
+      $("matrix").append(el("div","","واقعی "+number(i)));
+      row.forEach((n,j)=>{const cell=el("div","matrix-value"+(i!==j?" err":""));cell.append(el("strong","",number(n)),el("small","",matrixNames[i][j]));$("matrix").append(cell);});
+    });
+    const pairs=Object.entries(tr.feature_importance).sort((a,b)=>b[1]-a[1]),max=Math.max(.0001,...pairs.map(p=>p[1]));
+    pairs.forEach(([f,v])=>{
+      const row=el("div","rank-row"),bar=el("div","bar-track"),fill=el("span","bar-fill"+(model.features.includes(f)?" selected":""));
+      fill.style.width=v/max*100+"%";bar.append(fill);
+      row.append(el("span","",label(f)),bar,el("span","compare-score",number(v,4)));$("ranking").append(row);
+    });
+    const steps=[["داده‌ها",number(ds.raw_rows)+" نمونه"],["تقسیم داده",number(ds.train_rows)+" آموزش / "+number(ds.test_rows)+" آزمون"],["آموزش در SPSS",number(tr.nodes)+" گره و "+number(tr.leaves)+" برگ"],["آزمون","ارزیابی مستقل روی بخش آزمون"]];
+    steps.forEach(([h,d])=>{const step=el("div","step");step.append(el("strong","",h),el("span","",d));$("workflow").append(step);});
+    $("fit-warning").textContent="تقسیم واقعی "+percent(ds.train_fraction)+" آموزش و "+percent(ds.test_fraction)+" آزمون؛ تطابق کلاس‌ها با SPSS روی داده اصلی: "+number(report.verification.full_precision?.matched_labels??0)+" از "+number(ds.raw_rows)+".";
+
+  }
+  function canvasContext(canvas){
+    const dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+    const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w,h};
+  }
+  function drawROC(){
+    const {ctx,w,h}=canvasContext($("roc-canvas"));if(w<80)return;
+    const left=46,right=w-15,top=16,bottom=h-43,x=v=>left+v*(right-left),y=v=>bottom-v*(bottom-top);
+    ctx.clearRect(0,0,w,h);ctx.font="11px Vazirmatn, Tahoma, sans-serif";ctx.lineWidth=1;ctx.direction="ltr";
+    for(let i=0;i<=4;i++){const v=i/4;ctx.strokeStyle="#e9e9f1";ctx.beginPath();ctx.moveTo(x(v),top);ctx.lineTo(x(v),bottom);ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();ctx.fillStyle="#758095";ctx.textAlign="center";ctx.fillText(number(v,2),x(v),bottom+16);ctx.textAlign="right";ctx.fillText(number(v,2),left-6,y(v)+3);}
+    ctx.strokeStyle="#a6a4b8";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x(0),y(0));ctx.lineTo(x(1),y(1));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle="#6552bd";ctx.lineWidth=2.8;ctx.lineJoin="round";ctx.beginPath();report.roc.fpr.forEach((f,i)=>{const a=x(f),b=y(report.roc.tpr[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);});ctx.stroke();
+    ctx.fillStyle="#758095";ctx.textAlign="center";ctx.direction="rtl";ctx.fillText("نرخ مثبت کاذب",(left+right)/2,h-7);ctx.save();ctx.translate(11,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText("نرخ مثبت واقعی",0,0);ctx.restore();
+  }
+  function drawECG(t){
+    const {ctx,w,h}=canvasContext($("ecg"));if(w<1)return;
+    ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle="#33334e";
+    for(let x=0;x<w;x+=17){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(let y=0;y<h;y+=17){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+    function g(x,m,s){return Math.exp(-(((x-m)/s)**2));}
+    ctx.strokeStyle="#83e9c2";ctx.lineWidth=1.8;ctx.shadowBlur=6;ctx.shadowColor="#83e9c2";ctx.beginPath();
+    for(let px=0;px<=w;px++){
+      const p=((px/118+t/1500)%1+1)%1;
+      const val=.12*g(p,.16,.045)-.16*g(p,.315,.018)+1*g(p,.35,.017)-.25*g(p,.39,.025)+.24*g(p,.63,.089);
+      const yy=h*.58-val*h*.4;px?ctx.lineTo(px,yy):ctx.moveTo(px,yy);
+    }
+    ctx.stroke();ctx.shadowBlur=0;
+  }
+  const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let animationId=null;
+  function tick(t){drawECG(t);animationId=motion.matches?null:requestAnimationFrame(tick);}
+  function updateMotion(){if(animationId!==null){cancelAnimationFrame(animationId);animationId=null;}if(motion.matches)drawECG(0);else animationId=requestAnimationFrame(tick);}
+  motion.addEventListener("change",updateMotion);
+  window.addEventListener("resize",()=>{drawROC();if(motion.matches)drawECG(0);});
+  if(document.fonts?.ready)document.fonts.ready.then(drawROC);
+  function download(name,content,type="text/csv;charset=utf-8"){
+    const a=el("a"),url=URL.createObjectURL(new Blob([content],{type}));
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  $("metrics-download").addEventListener("click",()=>download("metrics.json",JSON.stringify(report,null,2),"application/json"));
+  $("sample-download").addEventListener("click",()=>download("example_batch.csv",model.example_csv));
+  $("single-download").addEventListener("click",()=>{if(last)download("single_prediction.csv",AI.csvResults([{row:1,...last,error:""}]));});
+  $("batch-download").addEventListener("click",()=>{if(batchResults)download("batch_predictions.csv",AI.csvResults(batchResults));});
+  $("browse-btn").addEventListener("click",()=>$("csv-file").click());
+  $("required-columns").textContent=model.features.join(", ");
+  function errorPersian(message){
+    if(message.includes("missing value"))return "مقدار یکی از پارامترها خالی است.";
+    if(message.startsWith("missing columns"))return "ستون‌های مورد نیاز در فایل وجود ندارند.";
+    if(message.includes("duplicate column"))return "نام ستون تکراری است.";
+    if(message.includes("wrong number"))return "تعداد ستون‌های ردیف نادرست است.";
+    if(message.includes("requires a header"))return "فایل باید دارای عنوان ستون و حداقل یک ردیف داده باشد.";
+    if(message.includes("quote")||message.includes("quoted"))return "ساختار فایل CSV نادرست است.";
+    if(message.includes("invalid number")||message.includes("expected a number")||message.includes("non-finite"))return "مقدار عددی نامعتبر است.";
+    return "خواندن یا پردازش فایل امکان‌پذیر نیست.";
+  }
+  function drawBatch(){
+    $("batch-output").hidden=!batchResults;
+    if(!batchResults)return;
+    const valid=batchResults.filter(r=>!r.error),pos=valid.filter(r=>r.prediction===1).length;
+    $("batch-count").textContent=number(valid.length)+" ردیف معتبر · "+number(pos)+" کلاس ۱ · "+number(batchResults.length-valid.length)+" خطا";
+    $("batch-rows").replaceChildren();
+    batchResults.slice(0,100).forEach(r=>{
+      const row=el("tr"), notes=r.error?errorPersian(r.error):[r.outside.length?"خارج از بازه آموزش: "+r.outside.map(label).join("، "):""].filter(Boolean).join(" · ")||"—";
+      [number(r.row),r.probability===null?"—":percent(r.probability),r.prediction===null?"—":number(r.prediction),notes].forEach(t=>row.append(el("td","",t)));$("batch-rows").append(row);
+    });
+    $("batch-limit").textContent="نمایش حداکثر ۱۰۰ ردیف؛ فایل خروجی شامل همه "+number(batchResults.length)+" ردیف است.";
+  }
+  $("csv-file").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const gen=++batchGeneration;
+    batchResults=null;drawBatch();$("batch-status").className="batch-status";
+    if(f.size>20*1024*1024){$("batch-status").textContent="حجم فایل بیش از ۲۰ مگابایت است.";$("batch-status").classList.add("error");e.target.value="";return;}
+    $("batch-status").textContent="در حال خواندن فایل…";
+    try{
+      const result=AI.batch(model,await f.text());
+      if(gen!==batchGeneration)return;
+      batchResults=result;$("batch-status").textContent=f.name;drawBatch();
+    }catch(error){if(gen!==batchGeneration)return;$("batch-status").textContent=errorPersian(error.message);$("batch-status").classList.add("error");}
+    finally{if(gen===batchGeneration)e.target.value="";}
+  });
+  const links=[...document.querySelectorAll(".topbar nav a")];
+  links.forEach(a=>a.addEventListener("click",()=>links.forEach(l=>l.classList.toggle("active",l===a))));
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(visible)links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+visible.target.id));
+    },{rootMargin:"-20% 0px -50% 0px",threshold:0});
+    document.querySelectorAll("main>section").forEach(s=>observer.observe(s));
+  }
+  buildFields();buildEvaluation();runPrediction();drawROC();updateMotion();
+});
+</script>
+</body>
+</html>

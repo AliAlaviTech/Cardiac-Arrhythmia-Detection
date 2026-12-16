@@ -1,0 +1,10 @@
+# Private data and local outputs
+data/arrhythmia.csv
+data/arrhythmia.xlsx
+data/predictions.csv
+arrhythmia.csv
+arrhythmia.xlsx
+predictions.csv
+single_prediction.csv
+batch_predictions.csv
+*.nod

@@ -1,0 +1,35 @@
+{
+  "method": "Node.js executed exact embedded browser inference; matched by patient_id, which is not an input feature",
+  "confidence_tolerance": 5.1e-7,
+  "full_precision": {
+    "rows": 5000,
+    "matched_labels": 5000,
+    "label_mismatches": 0,
+    "confidence_mismatches": 0,
+    "max_abs_confidence_error": 4.939759036259872e-7
+  },
+  "full_precision_test": {
+    "rows": 1063,
+    "matched_labels": 1063,
+    "label_mismatches": 0,
+    "confidence_mismatches": 0,
+    "max_abs_confidence_error": 4.939759036259872e-7
+  },
+  "rounded_export": {
+    "rows": 5000,
+    "matched_labels": 4997,
+    "label_mismatches": 3,
+    "confidence_mismatches": 5,
+    "max_abs_confidence_error": 0.33333333333333337
+  },
+  "rounded_export_test": {
+    "rows": 1063,
+    "matched_labels": 1063,
+    "label_mismatches": 0,
+    "confidence_mismatches": 0,
+    "max_abs_confidence_error": 4.939759036259872e-7
+  },
+  "synthetic_batch_rows": 6,
+  "missing_rejected": true,
+  "dashboard_script_syntax": "pass"
+}

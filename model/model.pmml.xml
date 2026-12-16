@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<PMML version="4.2" xmlns="http://www.dmg.org/PMML-4_2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Header copyright="(C) Copyright IBM Corp. 1994, 2015">
+    <Application name="IBM SPSS Modeler" version="18"/>
+</Header>
+  <DataDictionary numberOfFields="5">
+    <DataField dataType="double" name="t_wave_inversion" optype="continuous">
+      <Extension extender="spss" name="storageType" value="numeric"/>
+</DataField>
+    <DataField dataType="double" name="qt_interval" optype="continuous">
+      <Extension extender="spss" name="storageType" value="numeric"/>
+</DataField>
+    <DataField dataType="double" name="lf_hf_ratio" optype="continuous">
+      <Extension extender="spss" name="storageType" value="numeric"/>
+</DataField>
+    <DataField dataType="double" name="p_wave_amplitude" optype="continuous">
+      <Extension extender="spss" name="storageType" value="numeric"/>
+</DataField>
+    <DataField dataType="integer" name="arrhythmia" optype="categorical">
+      <Extension extender="spss" name="storageType" value="numeric"/>
+      <Extension extender="spss" name="flagTypeTrueValue" value="1"/>
+      <Value property="valid" value="0"/>
+      <Value property="valid" value="1"/>
+</DataField>
+</DataDictionary>
+  <TreeModel algorithmName="C5" functionName="classification" missingValueStrategy="weightedConfidence" modelName="arrhythmia">
+    <Extension extender="spss" name="missingValueStrategy" value="weightedConfidence"/>
+    <MiningSchema>
+      <MiningField importance="0.39559" name="t_wave_inversion" usageType="active"/>
+      <MiningField importance="0.409448" name="qt_interval" usageType="active"/>
+      <MiningField importance="0.0908841" name="lf_hf_ratio" usageType="active"/>
+      <MiningField importance="0.104078" name="p_wave_amplitude" usageType="active"/>
+      <MiningField name="arrhythmia" usageType="predicted"/>
+</MiningSchema>
+    <Node defaultChild="16" id="0" recordCount="3937" score="0">
+      <Extension extender="spss" name="defaultChild" value="1"/>
+      <True/>
+      <ScoreDistribution confidence="0.5999491998983998" recordCount="2362" value="0"/>
+      <ScoreDistribution confidence="0.4000508001016002" recordCount="1575" value="1"/>
+      <Node defaultChild="2" id="1" recordCount="920" score="1">
+        <Extension extender="spss" name="defaultChild" value="0"/>
+        <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.44208"/>
+        <ScoreDistribution confidence="0.3652173913043478" recordCount="336" value="0"/>
+        <ScoreDistribution confidence="0.6347826086956522" recordCount="584" value="1"/>
+        <Node defaultChild="3" id="2" recordCount="480" score="0">
+          <Extension extender="spss" name="defaultChild" value="0"/>
+          <SimplePredicate field="qt_interval" operator="lessOrEqual" value="424.146"/>
+          <ScoreDistribution confidence="0.5083333333333333" recordCount="244" value="0"/>
+          <ScoreDistribution confidence="0.49166666666666664" recordCount="236" value="1"/>
+          <Node defaultChild="11" id="3" recordCount="293" score="0">
+            <Extension extender="spss" name="defaultChild" value="1"/>
+            <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.98399"/>
+            <ScoreDistribution confidence="0.6928327645051194" recordCount="203" value="0"/>
+            <ScoreDistribution confidence="0.30716723549488056" recordCount="90" value="1"/>
+            <Node defaultChild="8" id="4" recordCount="76" score="1">
+              <Extension extender="spss" name="defaultChild" value="1"/>
+              <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.143282"/>
+              <ScoreDistribution confidence="0.40789473684210525" recordCount="31" value="0"/>
+              <ScoreDistribution confidence="0.5921052631578947" recordCount="45" value="1"/>
+              <Node defaultChild="7" id="5" recordCount="17" score="1">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.336789"/>
+                <ScoreDistribution confidence="0.47058823529411764" recordCount="8" value="0"/>
+                <ScoreDistribution confidence="0.5294117647058824" recordCount="9" value="1"/>
+                <Node id="6" recordCount="4" score="0">
+                  <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.109834"/>
+                  <ScoreDistribution confidence="1.0" recordCount="4" value="0"/>
+                  <ScoreDistribution confidence="0.0" recordCount="0" value="1"/>
+</Node>
+                <Node id="7" recordCount="13" score="1">
+                  <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.109834"/>
+                  <ScoreDistribution confidence="0.3076923076923077" recordCount="4" value="0"/>
+                  <ScoreDistribution confidence="0.6923076923076923" recordCount="9" value="1"/>
+</Node>
+</Node>
+              <Node defaultChild="10" id="8" recordCount="59" score="1">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.336789"/>
+                <ScoreDistribution confidence="0.3898305084745763" recordCount="23" value="0"/>
+                <ScoreDistribution confidence="0.6101694915254238" recordCount="36" value="1"/>
+                <Node id="9" recordCount="16" score="1">
+                  <SimplePredicate field="qt_interval" operator="lessOrEqual" value="408.832"/>
+                  <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                  <ScoreDistribution confidence="1.0" recordCount="16" value="1"/>
+</Node>
+                <Node id="10" recordCount="43" score="0">
+                  <SimplePredicate field="qt_interval" operator="greaterThan" value="408.832"/>
+                  <ScoreDistribution confidence="0.5348837209302325" recordCount="23" value="0"/>
+                  <ScoreDistribution confidence="0.46511627906976744" recordCount="20" value="1"/>
+</Node>
+</Node>
+</Node>
+            <Node defaultChild="12" id="11" recordCount="217" score="0">
+              <Extension extender="spss" name="defaultChild" value="0"/>
+              <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.143282"/>
+              <ScoreDistribution confidence="0.7926267281105991" recordCount="172" value="0"/>
+              <ScoreDistribution confidence="0.2073732718894009" recordCount="45" value="1"/>
+              <Node id="12" recordCount="200" score="0">
+                <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.217315"/>
+                <ScoreDistribution confidence="0.84" recordCount="168" value="0"/>
+                <ScoreDistribution confidence="0.16" recordCount="32" value="1"/>
+</Node>
+              <Node id="13" recordCount="17" score="1">
+                <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.217315"/>
+                <ScoreDistribution confidence="0.23529411764705882" recordCount="4" value="0"/>
+                <ScoreDistribution confidence="0.7647058823529411" recordCount="13" value="1"/>
+</Node>
+</Node>
+</Node>
+          <Node id="14" recordCount="187" score="1">
+            <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.98399"/>
+            <ScoreDistribution confidence="0.2192513368983957" recordCount="41" value="0"/>
+            <ScoreDistribution confidence="0.7807486631016043" recordCount="146" value="1"/>
+</Node>
+</Node>
+        <Node id="15" recordCount="440" score="1">
+          <SimplePredicate field="qt_interval" operator="greaterThan" value="424.146"/>
+          <ScoreDistribution confidence="0.20909090909090908" recordCount="92" value="0"/>
+          <ScoreDistribution confidence="0.7909090909090909" recordCount="348" value="1"/>
+</Node>
+</Node>
+      <Node defaultChild="40" id="16" recordCount="3017" score="0">
+        <Extension extender="spss" name="defaultChild" value="1"/>
+        <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.44208"/>
+        <ScoreDistribution confidence="0.6715280079549221" recordCount="2026" value="0"/>
+        <ScoreDistribution confidence="0.3284719920450779" recordCount="991" value="1"/>
+        <Node defaultChild="18" id="17" recordCount="751" score="0">
+          <Extension extender="spss" name="defaultChild" value="0"/>
+          <SimplePredicate field="qt_interval" operator="lessOrEqual" value="409.605"/>
+          <ScoreDistribution confidence="0.8708388814913449" recordCount="654" value="0"/>
+          <ScoreDistribution confidence="0.12916111850865514" recordCount="97" value="1"/>
+          <Node defaultChild="30" id="18" recordCount="678" score="0">
+            <Extension extender="spss" name="defaultChild" value="1"/>
+            <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="2.04581"/>
+            <ScoreDistribution confidence="0.915929203539823" recordCount="621" value="0"/>
+            <ScoreDistribution confidence="0.084070796460177" recordCount="57" value="1"/>
+            <Node defaultChild="29" id="19" recordCount="163" score="0">
+              <Extension extender="spss" name="defaultChild" value="1"/>
+              <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.117875"/>
+              <ScoreDistribution confidence="0.7914110429447853" recordCount="129" value="0"/>
+              <ScoreDistribution confidence="0.2085889570552147" recordCount="34" value="1"/>
+              <Node defaultChild="22" id="20" recordCount="55" score="0">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.593523"/>
+                <ScoreDistribution confidence="0.5636363636363636" recordCount="31" value="0"/>
+                <ScoreDistribution confidence="0.43636363636363634" recordCount="24" value="1"/>
+                <Node id="21" recordCount="6" score="1">
+                  <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.479997"/>
+                  <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                  <ScoreDistribution confidence="1.0" recordCount="6" value="1"/>
+</Node>
+                <Node defaultChild="23" id="22" recordCount="49" score="0">
+                  <Extension extender="spss" name="defaultChild" value="0"/>
+                  <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.479997"/>
+                  <ScoreDistribution confidence="0.6326530612244898" recordCount="31" value="0"/>
+                  <ScoreDistribution confidence="0.3673469387755102" recordCount="18" value="1"/>
+                  <Node id="23" recordCount="30" score="0">
+                    <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.61364"/>
+                    <ScoreDistribution confidence="0.8" recordCount="24" value="0"/>
+                    <ScoreDistribution confidence="0.2" recordCount="6" value="1"/>
+</Node>
+                  <Node defaultChild="25" id="24" recordCount="19" score="1">
+                    <Extension extender="spss" name="defaultChild" value="0"/>
+                    <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.61364"/>
+                    <ScoreDistribution confidence="0.3684210526315789" recordCount="7" value="0"/>
+                    <ScoreDistribution confidence="0.631578947368421" recordCount="12" value="1"/>
+                    <Node defaultChild="26" id="25" recordCount="15" score="1">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="qt_interval" operator="lessOrEqual" value="407.627"/>
+                      <ScoreDistribution confidence="0.2" recordCount="3" value="0"/>
+                      <ScoreDistribution confidence="0.8" recordCount="12" value="1"/>
+                      <Node id="26" recordCount="11" score="1">
+                        <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.112218"/>
+                        <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                        <ScoreDistribution confidence="1.0" recordCount="11" value="1"/>
+</Node>
+                      <Node id="27" recordCount="4" score="0">
+                        <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.112218"/>
+                        <ScoreDistribution confidence="0.75" recordCount="3" value="0"/>
+                        <ScoreDistribution confidence="0.25" recordCount="1" value="1"/>
+</Node>
+</Node>
+                    <Node id="28" recordCount="4" score="0">
+                      <SimplePredicate field="qt_interval" operator="greaterThan" value="407.627"/>
+                      <ScoreDistribution confidence="1.0" recordCount="4" value="0"/>
+                      <ScoreDistribution confidence="0.0" recordCount="0" value="1"/>
+</Node>
+</Node>
+</Node>
+</Node>
+              <Node id="29" recordCount="108" score="0">
+                <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.593523"/>
+                <ScoreDistribution confidence="0.9074074074074074" recordCount="98" value="0"/>
+                <ScoreDistribution confidence="0.09259259259259259" recordCount="10" value="1"/>
+</Node>
+</Node>
+            <Node id="30" recordCount="515" score="0">
+              <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.117875"/>
+              <ScoreDistribution confidence="0.9553398058252427" recordCount="492" value="0"/>
+              <ScoreDistribution confidence="0.04466019417475728" recordCount="23" value="1"/>
+</Node>
+</Node>
+          <Node defaultChild="32" id="31" recordCount="73" score="1">
+            <Extension extender="spss" name="defaultChild" value="0"/>
+            <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="2.04581"/>
+            <ScoreDistribution confidence="0.4520547945205479" recordCount="33" value="0"/>
+            <ScoreDistribution confidence="0.547945205479452" recordCount="40" value="1"/>
+            <Node defaultChild="34" id="32" recordCount="55" score="0">
+              <Extension extender="spss" name="defaultChild" value="1"/>
+              <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="2.41393"/>
+              <ScoreDistribution confidence="0.5636363636363636" recordCount="31" value="0"/>
+              <ScoreDistribution confidence="0.43636363636363634" recordCount="24" value="1"/>
+              <Node id="33" recordCount="4" score="1">
+                <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.516474"/>
+                <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                <ScoreDistribution confidence="1.0" recordCount="4" value="1"/>
+</Node>
+              <Node defaultChild="36" id="34" recordCount="51" score="0">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.516474"/>
+                <ScoreDistribution confidence="0.6078431372549019" recordCount="31" value="0"/>
+                <ScoreDistribution confidence="0.39215686274509803" recordCount="20" value="1"/>
+                <Node id="35" recordCount="4" score="1">
+                  <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.115698"/>
+                  <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                  <ScoreDistribution confidence="1.0" recordCount="4" value="1"/>
+</Node>
+                <Node id="36" recordCount="47" score="0">
+                  <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.115698"/>
+                  <ScoreDistribution confidence="0.6595744680851063" recordCount="31" value="0"/>
+                  <ScoreDistribution confidence="0.3404255319148936" recordCount="16" value="1"/>
+</Node>
+</Node>
+</Node>
+            <Node defaultChild="38" id="37" recordCount="18" score="1">
+              <Extension extender="spss" name="defaultChild" value="0"/>
+              <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="2.41393"/>
+              <ScoreDistribution confidence="0.1111111111111111" recordCount="2" value="0"/>
+              <ScoreDistribution confidence="0.8888888888888888" recordCount="16" value="1"/>
+              <Node id="38" recordCount="16" score="1">
+                <SimplePredicate field="qt_interval" operator="lessOrEqual" value="406.992"/>
+                <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                <ScoreDistribution confidence="1.0" recordCount="16" value="1"/>
+</Node>
+              <Node id="39" recordCount="2" score="0">
+                <SimplePredicate field="qt_interval" operator="greaterThan" value="406.992"/>
+                <ScoreDistribution confidence="1.0" recordCount="2" value="0"/>
+                <ScoreDistribution confidence="0.0" recordCount="0" value="1"/>
+</Node>
+</Node>
+</Node>
+</Node>
+        <Node defaultChild="41" id="40" recordCount="2266" score="0">
+          <Extension extender="spss" name="defaultChild" value="0"/>
+          <SimplePredicate field="qt_interval" operator="greaterThan" value="409.605"/>
+          <ScoreDistribution confidence="0.6054721977052074" recordCount="1372" value="0"/>
+          <ScoreDistribution confidence="0.39452780229479256" recordCount="894" value="1"/>
+          <Node defaultChild="42" id="41" recordCount="2005" score="0">
+            <Extension extender="spss" name="defaultChild" value="0"/>
+            <SimplePredicate field="qt_interval" operator="lessOrEqual" value="443.926"/>
+            <ScoreDistribution confidence="0.6448877805486284" recordCount="1293" value="0"/>
+            <ScoreDistribution confidence="0.35511221945137156" recordCount="712" value="1"/>
+            <Node defaultChild="43" id="42" recordCount="1673" score="0">
+              <Extension extender="spss" name="defaultChild" value="0"/>
+              <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="2.18894"/>
+              <ScoreDistribution confidence="0.689181111775254" recordCount="1153" value="0"/>
+              <ScoreDistribution confidence="0.31081888822474596" recordCount="520" value="1"/>
+              <Node defaultChild="44" id="43" recordCount="973" score="0">
+                <Extension extender="spss" name="defaultChild" value="0"/>
+                <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.172424"/>
+                <ScoreDistribution confidence="0.578622816032888" recordCount="563" value="0"/>
+                <ScoreDistribution confidence="0.42137718396711205" recordCount="410" value="1"/>
+                <Node defaultChild="45" id="44" recordCount="649" score="0">
+                  <Extension extender="spss" name="defaultChild" value="0"/>
+                  <SimplePredicate field="qt_interval" operator="lessOrEqual" value="429.457"/>
+                  <ScoreDistribution confidence="0.6563944530046225" recordCount="426" value="0"/>
+                  <ScoreDistribution confidence="0.3436055469953775" recordCount="223" value="1"/>
+                  <Node defaultChild="51" id="45" recordCount="536" score="0">
+                    <Extension extender="spss" name="defaultChild" value="1"/>
+                    <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.62517"/>
+                    <ScoreDistribution confidence="0.7220149253731343" recordCount="387" value="0"/>
+                    <ScoreDistribution confidence="0.27798507462686567" recordCount="149" value="1"/>
+                    <Node defaultChild="47" id="46" recordCount="200" score="0">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.130466"/>
+                      <ScoreDistribution confidence="0.565" recordCount="113" value="0"/>
+                      <ScoreDistribution confidence="0.435" recordCount="87" value="1"/>
+                      <Node defaultChild="49" id="47" recordCount="145" score="1">
+                        <Extension extender="spss" name="defaultChild" value="1"/>
+                        <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.81745"/>
+                        <ScoreDistribution confidence="0.4482758620689655" recordCount="65" value="0"/>
+                        <ScoreDistribution confidence="0.5517241379310345" recordCount="80" value="1"/>
+                        <Node id="48" recordCount="13" score="0">
+                          <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.24531"/>
+                          <ScoreDistribution confidence="0.9230769230769231" recordCount="12" value="0"/>
+                          <ScoreDistribution confidence="0.07692307692307693" recordCount="1" value="1"/>
+</Node>
+                        <Node id="49" recordCount="132" score="1">
+                          <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.24531"/>
+                          <ScoreDistribution confidence="0.4015151515151515" recordCount="53" value="0"/>
+                          <ScoreDistribution confidence="0.5984848484848485" recordCount="79" value="1"/>
+</Node>
+</Node>
+                      <Node id="50" recordCount="55" score="0">
+                        <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.81745"/>
+                        <ScoreDistribution confidence="0.8727272727272727" recordCount="48" value="0"/>
+                        <ScoreDistribution confidence="0.12727272727272726" recordCount="7" value="1"/>
+</Node>
+</Node>
+                    <Node id="51" recordCount="336" score="0">
+                      <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.130466"/>
+                      <ScoreDistribution confidence="0.8154761904761905" recordCount="274" value="0"/>
+                      <ScoreDistribution confidence="0.18452380952380953" recordCount="62" value="1"/>
+</Node>
+</Node>
+                  <Node id="52" recordCount="113" score="1">
+                    <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.62517"/>
+                    <ScoreDistribution confidence="0.34513274336283184" recordCount="39" value="0"/>
+                    <ScoreDistribution confidence="0.6548672566371682" recordCount="74" value="1"/>
+</Node>
+</Node>
+                <Node defaultChild="59" id="53" recordCount="324" score="1">
+                  <Extension extender="spss" name="defaultChild" value="1"/>
+                  <SimplePredicate field="qt_interval" operator="greaterThan" value="429.457"/>
+                  <ScoreDistribution confidence="0.4228395061728395" recordCount="137" value="0"/>
+                  <ScoreDistribution confidence="0.5771604938271605" recordCount="187" value="1"/>
+                  <Node defaultChild="55" id="54" recordCount="96" score="1">
+                    <Extension extender="spss" name="defaultChild" value="0"/>
+                    <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.136651"/>
+                    <ScoreDistribution confidence="0.20833333333333334" recordCount="20" value="0"/>
+                    <ScoreDistribution confidence="0.7916666666666666" recordCount="76" value="1"/>
+                    <Node id="55" recordCount="83" score="1">
+                      <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.96059"/>
+                      <ScoreDistribution confidence="0.1566265060240964" recordCount="13" value="0"/>
+                      <ScoreDistribution confidence="0.8433734939759037" recordCount="70" value="1"/>
+</Node>
+                    <Node defaultChild="57" id="56" recordCount="13" score="0">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.96059"/>
+                      <ScoreDistribution confidence="0.5384615384615384" recordCount="7" value="0"/>
+                      <ScoreDistribution confidence="0.46153846153846156" recordCount="6" value="1"/>
+                      <Node id="57" recordCount="8" score="0">
+                        <SimplePredicate field="qt_interval" operator="lessOrEqual" value="435.726"/>
+                        <ScoreDistribution confidence="0.875" recordCount="7" value="0"/>
+                        <ScoreDistribution confidence="0.125" recordCount="1" value="1"/>
+</Node>
+                      <Node id="58" recordCount="5" score="1">
+                        <SimplePredicate field="qt_interval" operator="greaterThan" value="435.726"/>
+                        <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                        <ScoreDistribution confidence="1.0" recordCount="5" value="1"/>
+</Node>
+</Node>
+</Node>
+                  <Node defaultChild="65" id="59" recordCount="228" score="0">
+                    <Extension extender="spss" name="defaultChild" value="1"/>
+                    <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.136651"/>
+                    <ScoreDistribution confidence="0.5131578947368421" recordCount="117" value="0"/>
+                    <ScoreDistribution confidence="0.4868421052631579" recordCount="111" value="1"/>
+                    <Node defaultChild="61" id="60" recordCount="112" score="1">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.595057"/>
+                      <ScoreDistribution confidence="0.39285714285714285" recordCount="44" value="0"/>
+                      <ScoreDistribution confidence="0.6071428571428571" recordCount="68" value="1"/>
+                      <Node id="61" recordCount="95" score="1">
+                        <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="2.05731"/>
+                        <ScoreDistribution confidence="0.3263157894736842" recordCount="31" value="0"/>
+                        <ScoreDistribution confidence="0.6736842105263158" recordCount="64" value="1"/>
+</Node>
+                      <Node defaultChild="64" id="62" recordCount="17" score="0">
+                        <Extension extender="spss" name="defaultChild" value="1"/>
+                        <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="2.05731"/>
+                        <ScoreDistribution confidence="0.7647058823529411" recordCount="13" value="0"/>
+                        <ScoreDistribution confidence="0.23529411764705882" recordCount="4" value="1"/>
+                        <Node id="63" recordCount="6" score="1">
+                          <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.508206"/>
+                          <ScoreDistribution confidence="0.3333333333333333" recordCount="2" value="0"/>
+                          <ScoreDistribution confidence="0.6666666666666666" recordCount="4" value="1"/>
+</Node>
+                        <Node id="64" recordCount="11" score="0">
+                          <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.508206"/>
+                          <ScoreDistribution confidence="1.0" recordCount="11" value="0"/>
+                          <ScoreDistribution confidence="0.0" recordCount="0" value="1"/>
+</Node>
+</Node>
+</Node>
+                    <Node defaultChild="66" id="65" recordCount="116" score="0">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.595057"/>
+                      <ScoreDistribution confidence="0.6293103448275862" recordCount="73" value="0"/>
+                      <ScoreDistribution confidence="0.3706896551724138" recordCount="43" value="1"/>
+                      <Node defaultChild="67" id="66" recordCount="69" score="0">
+                        <Extension extender="spss" name="defaultChild" value="0"/>
+                        <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="1.82331"/>
+                        <ScoreDistribution confidence="0.7681159420289855" recordCount="53" value="0"/>
+                        <ScoreDistribution confidence="0.2318840579710145" recordCount="16" value="1"/>
+                        <Node id="67" recordCount="60" score="0">
+                          <SimplePredicate field="qt_interval" operator="lessOrEqual" value="442.417"/>
+                          <ScoreDistribution confidence="0.8333333333333334" recordCount="50" value="0"/>
+                          <ScoreDistribution confidence="0.16666666666666666" recordCount="10" value="1"/>
+</Node>
+                        <Node defaultChild="69" id="68" recordCount="9" score="1">
+                          <Extension extender="spss" name="defaultChild" value="0"/>
+                          <SimplePredicate field="qt_interval" operator="greaterThan" value="442.417"/>
+                          <ScoreDistribution confidence="0.3333333333333333" recordCount="3" value="0"/>
+                          <ScoreDistribution confidence="0.6666666666666666" recordCount="6" value="1"/>
+                          <Node id="69" recordCount="7" score="1">
+                            <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.790995"/>
+                            <ScoreDistribution confidence="0.14285714285714285" recordCount="1" value="0"/>
+                            <ScoreDistribution confidence="0.8571428571428571" recordCount="6" value="1"/>
+</Node>
+                          <Node id="70" recordCount="2" score="0">
+                            <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.790995"/>
+                            <ScoreDistribution confidence="1.0" recordCount="2" value="0"/>
+                            <ScoreDistribution confidence="0.0" recordCount="0" value="1"/>
+</Node>
+</Node>
+</Node>
+                      <Node defaultChild="75" id="71" recordCount="47" score="1">
+                        <Extension extender="spss" name="defaultChild" value="1"/>
+                        <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="1.82331"/>
+                        <ScoreDistribution confidence="0.425531914893617" recordCount="20" value="0"/>
+                        <ScoreDistribution confidence="0.574468085106383" recordCount="27" value="1"/>
+                        <Node defaultChild="73" id="72" recordCount="17" score="0">
+                          <Extension extender="spss" name="defaultChild" value="0"/>
+                          <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.641115"/>
+                          <ScoreDistribution confidence="0.7058823529411765" recordCount="12" value="0"/>
+                          <ScoreDistribution confidence="0.29411764705882354" recordCount="5" value="1"/>
+                          <Node id="73" recordCount="14" score="0">
+                            <SimplePredicate field="qt_interval" operator="lessOrEqual" value="442.631"/>
+                            <ScoreDistribution confidence="0.8571428571428571" recordCount="12" value="0"/>
+                            <ScoreDistribution confidence="0.14285714285714285" recordCount="2" value="1"/>
+</Node>
+                          <Node id="74" recordCount="3" score="1">
+                            <SimplePredicate field="qt_interval" operator="greaterThan" value="442.631"/>
+                            <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                            <ScoreDistribution confidence="1.0" recordCount="3" value="1"/>
+</Node>
+</Node>
+                        <Node id="75" recordCount="30" score="1">
+                          <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.641115"/>
+                          <ScoreDistribution confidence="0.26666666666666666" recordCount="8" value="0"/>
+                          <ScoreDistribution confidence="0.7333333333333333" recordCount="22" value="1"/>
+</Node>
+</Node>
+</Node>
+</Node>
+</Node>
+</Node>
+              <Node defaultChild="80" id="76" recordCount="700" score="0">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.172424"/>
+                <ScoreDistribution confidence="0.8428571428571429" recordCount="590" value="0"/>
+                <ScoreDistribution confidence="0.15714285714285714" recordCount="110" value="1"/>
+                <Node defaultChild="78" id="77" recordCount="222" score="0">
+                  <Extension extender="spss" name="defaultChild" value="0"/>
+                  <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.544374"/>
+                  <ScoreDistribution confidence="0.7342342342342343" recordCount="163" value="0"/>
+                  <ScoreDistribution confidence="0.26576576576576577" recordCount="59" value="1"/>
+                  <Node id="78" recordCount="173" score="0">
+                    <SimplePredicate field="qt_interval" operator="lessOrEqual" value="431.234"/>
+                    <ScoreDistribution confidence="0.8786127167630058" recordCount="152" value="0"/>
+                    <ScoreDistribution confidence="0.12138728323699421" recordCount="21" value="1"/>
+</Node>
+                  <Node id="79" recordCount="49" score="1">
+                    <SimplePredicate field="qt_interval" operator="greaterThan" value="431.234"/>
+                    <ScoreDistribution confidence="0.22448979591836735" recordCount="11" value="0"/>
+                    <ScoreDistribution confidence="0.7755102040816326" recordCount="38" value="1"/>
+</Node>
+</Node>
+                <Node id="80" recordCount="478" score="0">
+                  <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.544374"/>
+                  <ScoreDistribution confidence="0.893305439330544" recordCount="427" value="0"/>
+                  <ScoreDistribution confidence="0.10669456066945607" recordCount="51" value="1"/>
+</Node>
+</Node>
+</Node>
+            <Node defaultChild="82" id="81" recordCount="332" score="1">
+              <Extension extender="spss" name="defaultChild" value="0"/>
+              <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="2.18894"/>
+              <ScoreDistribution confidence="0.42168674698795183" recordCount="140" value="0"/>
+              <ScoreDistribution confidence="0.5783132530120482" recordCount="192" value="1"/>
+              <Node id="82" recordCount="275" score="1">
+                <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.208074"/>
+                <ScoreDistribution confidence="0.36" recordCount="99" value="0"/>
+                <ScoreDistribution confidence="0.64" recordCount="176" value="1"/>
+</Node>
+              <Node defaultChild="91" id="83" recordCount="57" score="0">
+                <Extension extender="spss" name="defaultChild" value="1"/>
+                <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.208074"/>
+                <ScoreDistribution confidence="0.7192982456140351" recordCount="41" value="0"/>
+                <ScoreDistribution confidence="0.2807017543859649" recordCount="16" value="1"/>
+                <Node defaultChild="85" id="84" recordCount="22" score="1">
+                  <Extension extender="spss" name="defaultChild" value="0"/>
+                  <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.517366"/>
+                  <ScoreDistribution confidence="0.45454545454545453" recordCount="10" value="0"/>
+                  <ScoreDistribution confidence="0.5454545454545454" recordCount="12" value="1"/>
+                  <Node defaultChild="87" id="85" recordCount="17" score="0">
+                    <Extension extender="spss" name="defaultChild" value="1"/>
+                    <SimplePredicate field="qt_interval" operator="lessOrEqual" value="430.547"/>
+                    <ScoreDistribution confidence="0.5882352941176471" recordCount="10" value="0"/>
+                    <ScoreDistribution confidence="0.4117647058823529" recordCount="7" value="1"/>
+                    <Node id="86" recordCount="3" score="1">
+                      <SimplePredicate field="qt_interval" operator="lessOrEqual" value="416.154"/>
+                      <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                      <ScoreDistribution confidence="1.0" recordCount="3" value="1"/>
+</Node>
+                    <Node defaultChild="88" id="87" recordCount="14" score="0">
+                      <Extension extender="spss" name="defaultChild" value="0"/>
+                      <SimplePredicate field="qt_interval" operator="greaterThan" value="416.154"/>
+                      <ScoreDistribution confidence="0.7142857142857143" recordCount="10" value="0"/>
+                      <ScoreDistribution confidence="0.2857142857142857" recordCount="4" value="1"/>
+                      <Node id="88" recordCount="12" score="0">
+                        <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.51524"/>
+                        <ScoreDistribution confidence="0.8333333333333334" recordCount="10" value="0"/>
+                        <ScoreDistribution confidence="0.16666666666666666" recordCount="2" value="1"/>
+</Node>
+                      <Node id="89" recordCount="2" score="1">
+                        <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.51524"/>
+                        <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                        <ScoreDistribution confidence="1.0" recordCount="2" value="1"/>
+</Node>
+</Node>
+</Node>
+                  <Node id="90" recordCount="5" score="1">
+                    <SimplePredicate field="qt_interval" operator="greaterThan" value="430.547"/>
+                    <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                    <ScoreDistribution confidence="1.0" recordCount="5" value="1"/>
+</Node>
+</Node>
+                <Node id="91" recordCount="35" score="0">
+                  <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.517366"/>
+                  <ScoreDistribution confidence="0.8857142857142857" recordCount="31" value="0"/>
+                  <ScoreDistribution confidence="0.11428571428571428" recordCount="4" value="1"/>
+</Node>
+</Node>
+</Node>
+</Node>
+          <Node defaultChild="93" id="92" recordCount="261" score="1">
+            <Extension extender="spss" name="defaultChild" value="0"/>
+            <SimplePredicate field="qt_interval" operator="greaterThan" value="443.926"/>
+            <ScoreDistribution confidence="0.30268199233716475" recordCount="79" value="0"/>
+            <ScoreDistribution confidence="0.6973180076628352" recordCount="182" value="1"/>
+            <Node id="93" recordCount="169" score="1">
+              <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.68535"/>
+              <ScoreDistribution confidence="0.05917159763313609" recordCount="10" value="0"/>
+              <ScoreDistribution confidence="0.9408284023668639" recordCount="159" value="1"/>
+</Node>
+            <Node defaultChild="100" id="94" recordCount="92" score="0">
+              <Extension extender="spss" name="defaultChild" value="1"/>
+              <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.68535"/>
+              <ScoreDistribution confidence="0.75" recordCount="69" value="0"/>
+              <ScoreDistribution confidence="0.25" recordCount="23" value="1"/>
+              <Node defaultChild="96" id="95" recordCount="40" score="0">
+                <Extension extender="spss" name="defaultChild" value="0"/>
+                <SimplePredicate field="t_wave_inversion" operator="lessOrEqual" value="0.785956"/>
+                <ScoreDistribution confidence="0.5" recordCount="20" value="0"/>
+                <ScoreDistribution confidence="0.5" recordCount="20" value="1"/>
+                <Node id="96" recordCount="22" score="1">
+                  <SimplePredicate field="p_wave_amplitude" operator="lessOrEqual" value="0.18863"/>
+                  <ScoreDistribution confidence="0.22727272727272727" recordCount="5" value="0"/>
+                  <ScoreDistribution confidence="0.7727272727272727" recordCount="17" value="1"/>
+</Node>
+                <Node defaultChild="98" id="97" recordCount="18" score="0">
+                  <Extension extender="spss" name="defaultChild" value="0"/>
+                  <SimplePredicate field="p_wave_amplitude" operator="greaterThan" value="0.18863"/>
+                  <ScoreDistribution confidence="0.8333333333333334" recordCount="15" value="0"/>
+                  <ScoreDistribution confidence="0.16666666666666666" recordCount="3" value="1"/>
+                  <Node id="98" recordCount="16" score="0">
+                    <SimplePredicate field="lf_hf_ratio" operator="lessOrEqual" value="2.27156"/>
+                    <ScoreDistribution confidence="0.9375" recordCount="15" value="0"/>
+                    <ScoreDistribution confidence="0.0625" recordCount="1" value="1"/>
+</Node>
+                  <Node id="99" recordCount="2" score="1">
+                    <SimplePredicate field="lf_hf_ratio" operator="greaterThan" value="2.27156"/>
+                    <ScoreDistribution confidence="0.0" recordCount="0" value="0"/>
+                    <ScoreDistribution confidence="1.0" recordCount="2" value="1"/>
+</Node>
+</Node>
+</Node>
+              <Node id="100" recordCount="52" score="0">
+                <SimplePredicate field="t_wave_inversion" operator="greaterThan" value="0.785956"/>
+                <ScoreDistribution confidence="0.9423076923076923" recordCount="49" value="0"/>
+                <ScoreDistribution confidence="0.057692307692307696" recordCount="3" value="1"/>
+</Node>
+</Node>
+</Node>
+</Node>
+</Node>
+</Node>
+</TreeModel>
+</PMML>
