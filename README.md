@@ -1,118 +1,208 @@
-# تشخیص آریتمی قلبی با SPSS Modeler 18 و C5.0
+<div align="center">
 
-پروژه آزمایشگاه هوش مصنوعی: آموزش در IBM SPSS Modeler، استخراج مدل با استاندارد PMML و اجرای مستقیم در مرورگر. رابط کاربری فارسی، راست‌چین، واکنش‌گرا و دارای اسلایدر و تحلیل گروهی است. هیچ مدل پایتون، شبکه عصبی، پایگاه داده یا سرور برای اجرا لازم نیست.
+# 🫀 Cardiac Arrhythmia Detection
 
-## اجرای سریع در ویندوز
+### A C5.0 decision-tree model, trained in IBM SPSS Modeler 18 and running entirely in your browser.
 
-1. فایل ZIP را با Extract All از حالت فشرده خارج کنید.
-2. پوشه پروژه را باز کنید و روی `index.html` دوبار کلیک کنید (Edge یا Chrome).
-3. چهار اسلایدر را تغییر دهید. پیش‌بینی از درخت واقعی C5.0 محاسبه می‌شود.
-4. برای آزمون تحلیل گروهی روی «دانلود فایل نمونه» و سپس «انتخاب فایل» کلیک کنید. نتیجه را با «دریافت نتایج» ذخیره کنید.
-5. بخش «عملکرد مدل» معیارهای آزمون، ماتریس و ROC را نمایش می‌دهد.
+**A modern, responsive Persian dashboard · Zero backend · Real SPSS model**
 
-همه CSS، JavaScript و درخت مدل داخل همان index.html هستند. فقط فونت وزیرمتن از CDN بارگذاری می‌شود؛ بدون اینترنت فونت جایگزین سیستم استفاده می‌شود و محاسبات همچنان اجرا می‌شوند. داده‌های ارسالی و پیش‌بینی در مرورگر می‌مانند.
+[![Open Live Dashboard](https://img.shields.io/badge/OPEN_LIVE_DASHBOARD-6D5BD0?style=for-the-badge&logo=githubpages&logoColor=white)](https://alialavitech.github.io/Cardiac-Arrhythmia-Detection/)
+[![View Source](https://img.shields.io/badge/VIEW_SOURCE-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AliAlaviTech/Cardiac-Arrhythmia-Detection)
 
-## فایل‌ها
+<br>
 
-| فایل | کاربرد |
-|---|---|
-| index.html | رابط و منطق کامل پیش‌بینی، مدل تبدیل‌شده و گزارش؛ قابل اجرا به‌تنهایی |
-| model/arrhythmia.str | استریم اصلی SPSS Modeler که کاربر ارسال کرده است |
-| model/model.pmml.xml | خروجی اصلی و دست‌نخورده مدل C5.0 از SPSS |
-| reports/metrics.json | معیارهای واقعی و مختصات ROC |
-| reports/roc_curve.png | نمودار ROC مجموعه آزمون |
-| reports/confusion_matrix.png | ماتریس درهم‌ریختگی مجموعه آزمون |
-| reports/verification.json | نتیجه مقایسه اجرای واقعی JS با پیش‌بینی SPSS |
-| reports/RESULTS.md | گزارش نتایج و محدودیت‌ها |
-| data/example_batch.csv | داده نمونه مصنوعی ساخته‌شده از بازه‌های آموزش (نه ردیف‌های افراد) |
-| tests/verify.cjs | آزمون اختیاری تطابق با خروجی SPSS با Node.js |
-| .gitignore | جلوگیری از انتشار تصادفی داده‌های اصلی و پیش‌بینی‌های ردیفی |
+![SPSS Modeler 18](https://img.shields.io/badge/IBM_SPSS_Modeler-18-2970AD?style=flat-square)
+![Algorithm](https://img.shields.io/badge/Algorithm-C5.0_Decision_Tree-7459C8?style=flat-square)
+![Accuracy](https://img.shields.io/badge/Test_Accuracy-78.08%25-208B6E?style=flat-square)
+![ROC AUC](https://img.shields.io/badge/ROC_AUC-0.8278-208B6E?style=flat-square)
+![Frontend](https://img.shields.io/badge/Frontend-HTML_%2B_CSS_%2B_JavaScript-F0B243?style=flat-square)
+![Language](https://img.shields.io/badge/UI-Persian_RTL-6D5BD0?style=flat-square)
 
-## باز کردن مدل و تکرار آموزش در SPSS Modeler 18
+</div>
 
-1. IBM SPSS Modeler 18 را باز کنید. از File > Open Stream فایل `model/arrhythmia.str` را انتخاب کنید.
-2. در گره منبع CSV مسیر را به فایل اصلی `arrhythmia.csv` خود تغییر دهید. استریم اصلی مسیر محلی رایانه سازنده را در خود دارد. فایل داده اصلی عمداً در بسته عمومی قرار نگرفته است؛ از CSV اصلی قبل از گرد شدن مقادیر استفاده کنید.
-3. در Type، نقش `patient_id` را None، نقش `arrhythmia` را Target و نوع آن را Flag (۰ و ۱) بررسی کنید. فقط چهار فیلد زیر باید Input مدل باشند؛ باقی فیلدها نباید در مدل به کار روند.
-4. تنظیمات گره Partition را بررسی کنید؛ استریم ارسالی خروجی واقعی ۳۹۳۷ ردیف آموزش و ۱۰۶۳ ردیف آزمون دارد (تقریباً ۸۰/۲۰). برای بازتولید، تنظیمات و seed اصلی را تغییر ندهید. اگر تقسیم را تغییر دهید مدل و همه معیارها باید دوباره صادر شوند.
-5. گره C5.0 را Run کنید و از مدل طلایی ایجادشده برای Scoring استفاده کنید. در Fields، هدف و چهار ورودی را کنترل کنید. مدل صادرشده در PMML یک درخت با ۱۰۱ گره و ۵۱ برگ است.
-6. گره Analysis را به مدل طلایی وصل کنید و Run کنید؛ نتایج Training و Testing را جدا بررسی کنید.
-7. در مدل طلایی، خروجی PMML را با گزینه Export PMML ذخیره کنید. برای پیش‌بینی‌ها از گره خروجی CSV استفاده کنید و برچسب اصلی، Partition، شناسه و دو ستون `$C-arrhythmia` و `$CC-arrhythmia` را حفظ کنید. برای ارزیابی دقیق، اعداد ورودی را با همه ارقام ممکن صادر کنید.
+---
 
-مسیر مفهومی:
+## 🚀 Live Demo
+
+### **[Launch the interactive dashboard →](https://alialavitech.github.io/Cardiac-Arrhythmia-Detection/)**
+
+Use the four interactive sliders to explore a C5.0 arrhythmia classification, or upload a CSV to predict multiple rows at once. The inference engine is implemented in plain JavaScript using the **actual decision tree exported from SPSS Modeler**, not a separately trained or approximate model.
+
+> **Deployment note:** The demo URL becomes active after GitHub Pages is enabled for this repository. See [Publish with GitHub Pages](#-publish-with-github-pages).
+
+**فارسی:** رابط کاربری سایت کاملاً فارسی و راست‌چین است. برای اجرای مدل هیچ سرور، دیتابیس یا نصب پایتون نیاز نیست.
+
+## ✨ Features
+
+| Feature | What it does |
+|:--|:--|
+| 🎚️ **Live sliders** | Change four ECG-derived measurements and instantly update the prediction. |
+| 🧠 **Authentic C5.0 inference** | Walk through the original 101-node decision tree exported by SPSS. |
+| 🫀 **Animated ECG illustration** | Show a schematic ECG animation alongside the output. |
+| 📂 **Batch CSV prediction** | Analyze multiple records locally and download the results. |
+| 📈 **Model evaluation** | Explore accuracy, recall, precision, specificity, F1, ROC AUC, and a confusion matrix. |
+| 🌐 **Persian-first interface** | Responsive RTL layout with Vazirmatn loaded from a CDN. |
+| 🔒 **Browser-only processing** | No API, login, database, or backend is needed for inference. |
+
+## 🧩 How It Works
+
+```mermaid
+flowchart TD
+    A[Original arrhythmia dataset] --> B[IBM SPSS Modeler 18]
+    B --> C[C5.0 training and evaluation]
+    C --> D[Exported PMML tree]
+    D --> E[Original JavaScript tree interpreter]
+    E --> F[Static HTML dashboard]
+    F --> G[Single sample and CSV batch prediction]
 ```
-arrhythmia.csv -> Type -> Partition -> C5.0 (آموزش)
-                             |-> مدل طلایی -> Analysis
-                                            -> Export PMML
-                                            -> Export predictions.csv
-PMML -> تبدیل ساختار درخت -> HTML / CSS / JS -> پیش‌بینی محلی
-```
 
-این نسخه index.html به مدل ارسالی فعلی متصل است. جایگزینی فایل PMML به‌تنهایی HTML را به‌روز نمی‌کند؛ بعد از هر آموزش جدید، درخت جاسازی‌شده، بازه‌ها، گزارش و آزمون باید دوباره تولید شوند.
+**Training and inference are separate:** SPSS Modeler 18 trains the model. The exported `model/model.pmml.xml` preserves the C5.0 tree, while the JavaScript embedded in `index.html` evaluates its decision rules in the browser. The browser does **not** retrain the model.
 
-## ورودی‌های مدل
+### Input features
 
-| نام CSV | توضیح | اهمیت در PMML |
-|---|---|---:|
-| qt_interval | فاصله QT | 40.94% |
-| p_wave_amplitude | دامنه موج P | 10.41% |
-| t_wave_inversion | وارونگی موج T | 39.56% |
-| lf_hf_ratio | نسبت LF/HF | 9.09% |
+| Feature | Description | Model importance |
+|:--|:--|--:|
+| `qt_interval` | QT interval | **40.94%** |
+| `t_wave_inversion` | T-wave inversion | **39.56%** |
+| `p_wave_amplitude` | P-wave amplitude | 10.41% |
+| `lf_hf_ratio` | LF/HF ratio | 9.09% |
 
-هدف باینری `arrhythmia` است (۰ = بدون آریتمی، ۱ = آریتمی، مطابق برچسب داده). patient_id در درخت وجود ندارد؛ فقط برای تطبیق خروجی‌های ارزیابی استفاده شده است. داده اصلی ۵۰۰۰ ردیف، ۲۲ ستون و بدون مقادیر گمشده بود. بازه و مقدار اولیه اسلایدر فقط از ردیف‌های آموزش محاسبه شده‌اند و بخشی از پیش‌پردازش C5.0 نیستند. مدل روی اعداد ورودی مستقیم عمل می‌کند. در CSV ورودی ناقص یا غیرعددی رد می‌شود؛ حالت weightedConfidence برای مقادیر گمشده PMML در مرورگر پیاده‌سازی نشده است.
+**Target:** `arrhythmia` (`0` / `1`). The `patient_id` column is **not** used by the model.
 
-## نتایج واقعی
+## 📊 Real Evaluation Results
 
-مجموعه آزمون: ۱۰۶۳ ردیف، ۸۳۰ پاسخ درست و ۲۳۳ نادرست.
+The results below come from the **SPSS Modeler C5.0 model** and its exported predictions, not from a Python-trained replacement.
 
-| معیار | مقدار |
-|---|---:|
-| Accuracy | 78.08% |
+<div align="center">
+
+| Metric | Held-out test result |
+|:--|--:|
+| **Accuracy** | **78.08%** |
 | Precision | 71.93% |
-| Recall | 75.75% |
+| Recall / Sensitivity | 75.75% |
 | Specificity | 79.68% |
-| F1 | 73.79% |
-| ROC AUC | 0.8278 |
+| F1 score | 73.79% |
+| **ROC AUC** | **0.8278** |
 
-ماتریس آزمون (ردیف: کلاس واقعی؛ ستون: پیش‌بینی):
+</div>
 
-| واقعی / پیش‌بینی | 0 | 1 |
-|---|---:|---:|
-| 0 | 502 | 128 |
-| 1 | 105 | 328 |
+**Dataset:** 5,000 records · **Training:** 3,937 · **Test:** 1,063  
+**C5.0 tree:** 101 nodes · 51 leaves
 
-دقت آموزش 82.45% است. ROC با امتیاز کلاس ۱ محاسبه شده است: اگر پیش‌بینی ۱ باشد confidence خود SPSS و اگر پیش‌بینی ۰ باشد 1-confidence. این امتیاز احتمال بالینی اعتبارسنجی‌شده نیست.
+### ROC curve & confusion matrix
 
-## چرا JavaScript؟
+<div align="center">
+  <img src="reports/roc_curve.png" alt="ROC curve generated from SPSS Modeler held-out test scores" width="64%">
+  <br>
+  <img src="reports/confusion_matrix.png" alt="Confusion matrix from the held-out test set" width="56%">
+</div>
 
-آموزش فقط در SPSS انجام شده است. مرورگر فایل XML را آموزش نمی‌دهد؛ درخت صادرشده به ساختار داده داخل HTML تبدیل شده است. JavaScript شرط‌های واقعی هر گره (<= یا >) را اجرا می‌کند، به برگ می‌رسد و برچسب و confidence همان برگ را نمایش می‌دهد. همچنین اسلایدرها، نمودارها و CSV را مدیریت می‌کند. CSS فقط ظاهر و HTML ساختار صفحه را مشخص می‌کنند. این پروژه به Python یا نصب کتابخانه نیاز ندارد.
+| Actual class ↓ / Predicted → | 0 | 1 |
+|:--|--:|--:|
+| **0** | **502** (TN) | 128 (FP) |
+| **1** | 105 (FN) | **328** (TP) |
 
-## کنترل تطابق با SPSS (اختیاری)
+> The SPSS partition produced approximately 79% training and 21% testing. A perfectly stratified 80/20 split and five-fold cross-validation are **not claimed** for this exported model because they were not verified in the supplied SPSS artifacts.
 
-با نصب Node.js، در PowerShell از ریشه پوشه پروژه اجرا کنید:
+## ✅ Verified Against SPSS
+
+The JavaScript evaluator was compared with the SPSS exported predictions using the original full-precision input values:
+
+| Verification | Result |
+|:--|--:|
+| Classification matches | **5,000 / 5,000** |
+| Held-out test classification matches | **1,063 / 1,063** |
+| Test classification differences | **0** |
+
+A small number of differences appear if the **rounded numeric inputs** from the SPSS CSV export are used instead of the original full-precision values. The test-set class predictions still match. See [`reports/verification.json`](reports/verification.json) for the actual verification results.
+
+**Important:** 100% agreement with SPSS means the web implementation reproduces the model—it does **not** mean the model is 100% accurate on unseen data.
+
+## 🖥️ Run Locally
+
+No installation is required to use the web interface:
+
+1. Clone or [download the repository ZIP](https://github.com/AliAlaviTech/Cardiac-Arrhythmia-Detection/archive/refs/heads/main.zip).
+2. Open `index.html` with Chrome or Edge.
+3. Adjust the sliders or import a CSV containing the four input columns.
+
+Example CSV header:
+
+```csv
+qt_interval,p_wave_amplitude,t_wave_inversion,lf_hf_ratio
+415,0.15,0.60,2.25
+441,0.20,0.80,1.00
+```
+
+An additional demonstration file is provided in [`data/example_batch.csv`](data/example_batch.csv).
+
+## 🌍 Publish with GitHub Pages
+
+This project is a **static website**. Its `index.html` is already in the repository root, so **no build command, Node.js server, Python host, or GitHub Actions workflow is necessary**.
+
+1. Open [**Repository Settings → Pages**](https://github.com/AliAlaviTech/Cardiac-Arrhythmia-Detection/settings/pages).
+2. Under **Build and deployment**, set **Source** to `Deploy from a branch`.
+3. Choose **Branch:** `main` and **Folder:** `/(root)`.
+4. Click **Save**, then open:
+
+   **https://alialavitech.github.io/Cardiac-Arrhythmia-Detection/**
+
+After enabling Pages, future pushes to `main` update the hosted site automatically.
+
+> If the page shows a 404, check the **Pages** settings and the repository's deployment status. The URL above is the expected GitHub Pages address, not a claim that deployment has already succeeded.
+
+## 📁 Repository Structure
+
+```text
+Cardiac-Arrhythmia-Detection/
+├── index.html                 # Persian UI + CSS + JavaScript + embedded C5.0 tree
+├── README.md
+├── model/
+│   ├── arrhythmia.str         # IBM SPSS Modeler stream
+│   └── model.pmml.xml         # Original C5.0 PMML model
+├── data/
+│   └── example_batch.csv      # Synthetic example records
+├── reports/
+│   ├── metrics.json
+│   ├── RESULTS.md
+│   ├── roc_curve.png
+│   ├── confusion_matrix.png
+│   └── verification.json
+└── tests/
+    └── verify.cjs            # Optional Node.js parity test
+```
+
+### Reproduce the SPSS workflow
+
+1. Open `model/arrhythmia.str` in **IBM SPSS Modeler 18**.
+2. Point its source node to your original local data file (the public repository does **not** contain the source dataset).
+3. Review the Type, Partition and C5.0 nodes, and execute the training stream.
+4. Export the resulting model as PMML and evaluate the test predictions.
+5. Rebuild the website's embedded tree if you retrain: **replacing the XML file alone does not update `index.html`**.
+
+Optional inference parity check (requires Node.js and access to your original local files):
 
 ```powershell
 node .\tests\verify.cjs "C:\path\to\arrhythmia.csv" "C:\path\to\predictions.csv"
 ```
 
-آزمون دقیقاً کد جاوااسکریپت داخل index.html را اجرا می‌کند. با ورودی اصلی با دقت کامل، ۵۰۰۰ از ۵۰۰۰ کلاس و همه ۱۰۶۳ کلاس آزمون یکسان بودند. بیشینه اختلاف confidence کمتر از 0.0000005 است (حد گرد کردن CSV). با استفاده از اعداد گرد شده در predictions.csv، سه پیش‌بینی کلاس و پنج confidence در آموزش تغییر می‌کنند؛ آزمون همچنان بدون اختلاف کلاس است. داده نمونه گروهی و رد داده ناقص نیز آزمایش شدند. مرورگر گرافیکی در این مرحله بازبینی نشده است.
+## ⚠️ Limitations & Responsible Use
 
-تقسیم دقیق ۸۰/۲۰، stratification، اعتبارسنجی پنج‌تکه و انتخاب آماری ویژگی‌ها فقط با آموزش از روی فایل‌های موجود قابل تأیید نیستند و ادعایی درباره آن‌ها نشده است. اهمیت چهار فیلد همان مقادیر PMML است.
+- This is a **university AI project**, **not a medical device**. It is not suitable for diagnosing patients or making clinical decisions.
+- Dataset provenance and real-world external validation have not been established.
+- The ECG waveform shown on the page is an **illustration**, not a recorded patient ECG.
+- Leaf confidence scores are **model outputs**, not clinically calibrated probabilities.
+- Browser inference rejects missing/non-numeric inputs; it does not implement the PMML weighted-confidence strategy for missing values.
+- The underlying patient-level dataset and exported prediction rows are intentionally **not included** in the public repository.
 
-## آپلود روی GitHub
+---
 
-پیشنهاد: ابتدا مخزن Private بسازید؛ داده‌ها یا مسیرهای محلی استریم را بدون مجوز منتشر نکنید. این بسته فاقد داده اصلی و CSV پیش‌بینی‌های افراد است. برای ارائه محلی لازم نیست Git نصب کنید. برای آپلود در PowerShell داخل پوشه پروژه، پس از نصب Git:
+<div align="center">
 
-```powershell
-git init
-git add .
-git commit -m "Add SPSS C5 arrhythmia project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
+**Built with IBM SPSS Modeler 18, C5.0, and vanilla web technologies.**
 
-یا در GitHub گزینه Add file > Upload files را انتخاب و محتویات پوشه را آپلود کنید. برای سایت GitHub Pages (در صورت مجاز بودن انتشار) Settings > Pages و branch main / root را انتخاب کنید. اگر مجوز انتشار مدل یا استریم مشخص نیست، آن‌ها را عمومی نکنید؛ HTML نیز مدل را در خود دارد.
+[**✨ Explore the Dashboard**](https://alialavitech.github.io/Cardiac-Arrhythmia-Detection/) · [**📚 Read the Model Report**](reports/RESULTS.md) · [**💻 View the Source**](https://github.com/AliAlaviTech/Cardiac-Arrhythmia-Detection)
 
-## محدودیت
+<sub>Cardiac Arrhythmia Detection · An independently implemented SPSS-to-browser project.</sub>
 
-این پروژه دانشگاهی است؛ اعتبارسنجی بالینی نشده و جایگزین تشخیص پزشکی نیست. نمودار ECG فقط نمایش شماتیک است و داده اندازه‌گیری‌شده بیمار نیست. خروجی C5.0 روی داده‌های خارج از بازه آموزش قابل اتکا نیست.
+</div>
