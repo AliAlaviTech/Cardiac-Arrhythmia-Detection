@@ -199,7 +199,7 @@ node .\tests\verify.cjs "C:\path\to\arrhythmia.csv" "C:\path\to\predictions.csv"
 
 <div align="center">
 
-**Built with IBM SPSS Modeler 18, C5.0, and vanilla web technologies.**
+**Built with IBM SPSS Modeler 18 , C5.0 , and vanilla web technologies.**
 
 [**✨ Explore the Dashboard**](https://alialavitech.github.io/Cardiac-Arrhythmia-Detection/) · [**📚 Read the Model Report**](reports/RESULTS.md) · [**💻 View the Source**](https://github.com/AliAlaviTech/Cardiac-Arrhythmia-Detection)
 
